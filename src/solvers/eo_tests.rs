@@ -123,6 +123,68 @@ fn rank_sorted(eo: &mut Eo, graph: &Graph, state: &PartitionState) {
     }
 }
 
+#[test]
+fn eo_sa_cached_swaps_match_uncached_across_rejections_and_moves() {
+    let graph = tie_graph();
+    let mut state = random_state(&graph, 4);
+    let registry = FitnessRegistry::default();
+    let spec = FitnessSpec::default();
+    let mut cached = Eo::new(
+        registry.create_engine_fitness(&spec).unwrap(),
+        &graph,
+        &state,
+        Neighborhood::Swap,
+        1.5,
+        &mut 0,
+    )
+    .unwrap();
+    let mut fresh = Eo::new(
+        registry.create_engine_fitness(&spec).unwrap(),
+        &graph,
+        &state,
+        Neighborhood::Swap,
+        1.5,
+        &mut 0,
+    )
+    .unwrap();
+    let mut cache = ConditionalCache::default();
+    let mut a = Mt19937GenRand64::new(12);
+    let mut b = Mt19937GenRand64::new(12);
+    let mut saw_both = false;
+    for step in 0..500 {
+        let mut cached_values = 0;
+        let mut fresh_values = 0;
+        let mv = cached
+            .select_cached(&graph, &state, &mut a, &mut cached_values, &mut cache)
+            .unwrap();
+        let expected = fresh
+            .select(
+                &graph,
+                &state,
+                Neighborhood::Swap,
+                &mut b,
+                &mut fresh_values,
+            )
+            .unwrap();
+        assert_eq!(mv, expected);
+        assert_eq!(cached_values, fresh_values);
+        saw_both |= cache.other.is_some();
+        if step >= 100 && step % 7 == 0 {
+            if let Move::Swap(x, y) = mv {
+                state.apply_swap(&graph, x, y);
+            } else {
+                unreachable!();
+            }
+            cached.applied(&graph, &state, mv, &mut cached_values);
+            fresh.applied(&graph, &state, mv, &mut fresh_values);
+            cache.invalidate();
+            assert!(cache.first.is_none() && cache.other.is_none());
+            assert_eq!(cached_values, fresh_values);
+        }
+    }
+    assert!(saw_both, "both conditioned sides must exercise the cache");
+}
+
 /// Normalized weight `r^-tau / Z` of each rank position, computed per rank.
 fn rank_weights(n: usize, tau: f64) -> Vec<f64> {
     let raw: Vec<f64> = (1..=n).map(|r| (r as f64).powf(-tau)).collect();

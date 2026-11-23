@@ -1,0 +1,3336 @@
+{
+  "baseline_commit": "82327f9aa16b14d19045a9dfa51f32c1bc4cf68a",
+  "machine": "Windows x64, Intel Core i7-10700KF, rustc 1.97.0, release --locked",
+  "order": "ABBA then BAAB; warmup calls excluded",
+  "specs": {
+    "EO-random-124-t0": {
+      "spec_sha256": "d4e2537c278c6eb83ef576c965e40db4325a2edd0e42e6ef356bf629125180de",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              0.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-random-124-t30": {
+      "spec_sha256": "839f47f8157acc9a6071549f12e92005a632badf509b5cc0b884d16fced96f80",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-random-124-t60": {
+      "spec_sha256": "818fe198a17baa362f859fb0890cefe49bcf9607a992dd4a84bb242bfe088493",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              3.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-geometric-500-t0": {
+      "spec_sha256": "ca074fb6e355a7448ba61bf090fec92ff6ed2c6ddaf0b2200c6779e7c4182590",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              0.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-geometric-500-t30": {
+      "spec_sha256": "b885785f4bc54430ffea119b00e5978e134c37725aedf8542dfe0a3511df4f35",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-geometric-500-t60": {
+      "spec_sha256": "b0f9e13952a6a891bbd885c91b0f5efdf0b7d867f502250d75e1bbb2a00eb8f2",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              3.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-random-500-t0": {
+      "spec_sha256": "632adeac31ff16604149757173fe49b55ae6e22480b24e9c64d8120392c9740b",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              0.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-random-500-t30": {
+      "spec_sha256": "2953b12ea494a5f34f3cc77e226d9914d9de9f9ea6d4234ea37c1c827e4901ed",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "EO-random-500-t60": {
+      "spec_sha256": "360a1e87b42b7aebe08151fc4d889a149e5524b3f3505f04be09723e5dc9272d",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              3.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t0-T0": {
+      "spec_sha256": "cc2212c5b48186c0bd16fe0175b090770e18fc45320c15645491efe942836cec",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              0.0
+            ],
+            "temperatures": [
+              0.03162277660168379
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t0-T30": {
+      "spec_sha256": "f837bcbd5fd1335a7ce440981aaa597f6eab224700b0b8d0b5cda3aedb463d17",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              0.0
+            ],
+            "temperatures": [
+              1.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t0-T80": {
+      "spec_sha256": "1413fbd386691d8fd8bd2a6bbdc229e57b563fcc4032125d32991c588c46393a",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              0.0
+            ],
+            "temperatures": [
+              316.22776601683796
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t30-T0": {
+      "spec_sha256": "70da13e978cc6384a5fade09316c9c47e198ed564240ebb2ebc9b4dad6f2207d",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              1.5
+            ],
+            "temperatures": [
+              0.03162277660168379
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t30-T30": {
+      "spec_sha256": "eb48d7a9521ca6bc469d5a495203693a064df391e714c3c8d6563f4511ac9d82",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              1.5
+            ],
+            "temperatures": [
+              1.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t30-T80": {
+      "spec_sha256": "bb43f0dc1c98f31fc60ca51e63f4e2ebafd7e05a0468b9f6978d196a37ef41cf",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              1.5
+            ],
+            "temperatures": [
+              316.22776601683796
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t60-T0": {
+      "spec_sha256": "6a569eaa77e6bd426058e4b0f6f75f8c270889d7f7c8de116929fa114f2d851e",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              3.0
+            ],
+            "temperatures": [
+              0.03162277660168379
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t60-T30": {
+      "spec_sha256": "40bf42804d2286b3e8928c4bf3df658f76779f6bc3132cd8ffa5ea4f7cca461d",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              3.0
+            ],
+            "temperatures": [
+              1.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E1-t60-T80": {
+      "spec_sha256": "8a2869c609b0a5ed7f96820b85b9485136f3d1292d61850495e08d3b7faaeae6",
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              3.0
+            ],
+            "temperatures": [
+              316.22776601683796
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-cold-flip": {
+      "spec_sha256": "f737c96478d722d972a4cd72256ac31c4a692f6779fc54097464503d4558bb3f",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              0.03162277660168379
+            ],
+            "smoothing": [
+              {
+                "kind": "none"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-hot-swap": {
+      "spec_sha256": "d40bf03f5707796c6693335534a076d4ac6e543640813ee6f920bb6fbffbe04e",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              316.22776601683796
+            ],
+            "smoothing": [
+              {
+                "kind": "none"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-mid-flip": {
+      "spec_sha256": "a6b7adadbde50d6de97dbebf5bc155440efca4c5efd2b3b78c1dc08cbefd557c",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              1.0
+            ],
+            "smoothing": [
+              {
+                "kind": "none"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-mid-swap": {
+      "spec_sha256": "2394b6a5fd4b2b3d91de7d34f6882a8b879b938f511afe891fbae2e0202e48b0",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              1.0
+            ],
+            "smoothing": [
+              {
+                "kind": "none"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-eo-flip": {
+      "spec_sha256": "2f231384b2f2ad07abb71f37c493f335a5274cef3f5e77c00cebd09aa8ed7ef8",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-eo-swap": {
+      "spec_sha256": "b9b9bf7a17777d686acca17f5bd076a39ea48024d8a1b1bb06396ee779833ee7",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-eo-flat": {
+      "spec_sha256": "3cff4535e88c47d4f06fc6628f3e1d7ac85991916070622755fa74fb8a2c28de",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              0.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "A-eo-greedy": {
+      "spec_sha256": "4b21365aa2f88afcfbbe52cd2880ea069eca7bb42245239d41b6b8c8cb80363b",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              3.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "B-random-k1": {
+      "spec_sha256": "95ecea955d967702896b6a8b7bef2f425a4565e12890676c922f0c1c2d809ce9",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              1.0
+            ],
+            "smoothing": [
+              {
+                "kind": "random_k_average",
+                "ks": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "B-random-k32": {
+      "spec_sha256": "b0b2ea50d00b05f34977971ac2c102be308af8b163059402363f4f2daaae00da",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              0.03162277660168379
+            ],
+            "smoothing": [
+              {
+                "kind": "random_k_average",
+                "ks": [
+                  32
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "B-all-average": {
+      "spec_sha256": "93cdede832f33957d7ad59e0ecae2a8fe7b2f656e05225badc28430af7e19461",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "sa",
+            "temperatures": [
+              316.22776601683796
+            ],
+            "smoothing": [
+              {
+                "kind": "all_average"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C-mul-zero": {
+      "spec_sha256": "9a114ea1764f77baacb55c880709e26de30debe4eb8a547366eb4f2ad7437658",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              20.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "multiplicative",
+                "params": {
+                  "alpha": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C-mul-half": {
+      "spec_sha256": "73cfcbbcfafbb6e0fe37ce689382cb8e792054e2f5beaf28e7e79e65b4a5b1f9",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              3.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "multiplicative",
+                "params": {
+                  "alpha": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C-add-zero": {
+      "spec_sha256": "f6279131543c23ad409add4608795555e48f094845e749b70d48eeb93f3c7875",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "random",
+            "node_counts": [
+              124
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              0.0
+            ],
+            "fitnesses": [
+              {
+                "kind": "additive",
+                "params": {
+                  "beta": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "C-add-high": {
+      "spec_sha256": "e1f03bb63fa3d5e049267026ff434c455b70b28ecd591ecab268d9ca6824ab0d",
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          1
+        ],
+        "neighborhoods": [
+          "flip"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "additive",
+                "params": {
+                  "beta": 32.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "paired_run_one": {
+    "binary": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "22b4e3393573ab0a680e2e11da7528236bfc42d9b78569e60dbcfa772a8106b2"
+      },
+      "cases": {
+        "EO-random-124-t0": {
+          "signature": "d05efd886d839a0e02edb344b7b011c2d3921ef5f43e99e992302d0731729fb7",
+          "before_ns": [
+            301059700,
+            304690900,
+            305608200,
+            307609100
+          ],
+          "after_ns": [
+            304701100,
+            302256600,
+            304595400,
+            305503700
+          ]
+        },
+        "EO-random-124-t30": {
+          "signature": "628bae89a9e025b83a7a912b00ef8d4299eb586f753994844fc4c1bd8e5eb3a3",
+          "before_ns": [
+            264103500,
+            262788000,
+            261991800,
+            262199900
+          ],
+          "after_ns": [
+            271637400,
+            272205500,
+            263532800,
+            261856300
+          ]
+        },
+        "EO-random-124-t60": {
+          "signature": "149f641693af5e38cae04ab6fc2f5bd858c0d54651929fb4b2380669868d4a79",
+          "before_ns": [
+            190354400,
+            190148300,
+            190997700,
+            190802800
+          ],
+          "after_ns": [
+            193237400,
+            195962000,
+            190197700,
+            190861400
+          ]
+        },
+        "EO-geometric-500-t0": {
+          "signature": "69fc51c2689d278f250eb2cfb13a89ddc8281f6228b33ac27691481a7a30bf7a",
+          "before_ns": [
+            352306800,
+            366411600,
+            356749700,
+            352496800
+          ],
+          "after_ns": [
+            352836900,
+            353516100,
+            350038600,
+            351588500
+          ]
+        },
+        "EO-geometric-500-t30": {
+          "signature": "4cb3579469a6fe02f38c7c470c4522c923885a1282972a50c3c0ff35e4320c62",
+          "before_ns": [
+            269484900,
+            263231300,
+            263919700,
+            264402800
+          ],
+          "after_ns": [
+            263933600,
+            263249500,
+            267365800,
+            270054500
+          ]
+        },
+        "EO-geometric-500-t60": {
+          "signature": "548f4d10d45561ca0b718e3a3fc26ed92c3161664c09f159318f66100c0c3b31",
+          "before_ns": [
+            221904000,
+            220966900,
+            224371900,
+            220108100
+          ],
+          "after_ns": [
+            224798000,
+            229065600,
+            230421800,
+            226039600
+          ]
+        },
+        "EO-random-500-t0": {
+          "signature": "0a3e89f4a2ce95d0f000c5b0a0f82623794a35390a7a213181e0ebdbd247cafa",
+          "before_ns": [
+            909686700,
+            915171300,
+            904181900,
+            900563200
+          ],
+          "after_ns": [
+            901940000,
+            879260800,
+            892277200,
+            876899400
+          ]
+        },
+        "EO-random-500-t30": {
+          "signature": "cd8485852146917cf6d8e694bf0249e96a79e13628a78f12d6d71bf34188cafd",
+          "before_ns": [
+            751802700,
+            759199600,
+            758748400,
+            766975000
+          ],
+          "after_ns": [
+            774663100,
+            787471600,
+            765217400,
+            772175800
+          ]
+        },
+        "EO-random-500-t60": {
+          "signature": "f1738dae548158c10befb1e27d3bcdaaa1774d4456bde9c28ff67cb21acb0a9a",
+          "before_ns": [
+            718236600,
+            713617400,
+            710668800,
+            713822100
+          ],
+          "after_ns": [
+            724500500,
+            730807000,
+            716516000,
+            709379500
+          ]
+        }
+      }
+    },
+    "linear": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "401ed3c0f6bce623f8131bd21e20acd708bfca2b0685406dd4ac3ff90bd76426"
+      },
+      "cases": {
+        "EO-random-124-t0": {
+          "signature": "d05efd886d839a0e02edb344b7b011c2d3921ef5f43e99e992302d0731729fb7",
+          "before_ns": [
+            308389200,
+            317567200,
+            309822200,
+            310037000
+          ],
+          "after_ns": [
+            301318500,
+            301225100,
+            304300700,
+            300384000
+          ]
+        },
+        "EO-random-124-t30": {
+          "signature": "628bae89a9e025b83a7a912b00ef8d4299eb586f753994844fc4c1bd8e5eb3a3",
+          "before_ns": [
+            266090500,
+            262245900,
+            264916300,
+            263150800
+          ],
+          "after_ns": [
+            277838500,
+            281370900,
+            267413400,
+            264531800
+          ]
+        },
+        "EO-random-124-t60": {
+          "signature": "149f641693af5e38cae04ab6fc2f5bd858c0d54651929fb4b2380669868d4a79",
+          "before_ns": [
+            191583700,
+            186133000,
+            195591200,
+            187881200
+          ],
+          "after_ns": [
+            200752100,
+            213390200,
+            192832500,
+            198136200
+          ]
+        },
+        "EO-geometric-500-t0": {
+          "signature": "69fc51c2689d278f250eb2cfb13a89ddc8281f6228b33ac27691481a7a30bf7a",
+          "before_ns": [
+            359513200,
+            362892600,
+            357670700,
+            361847100
+          ],
+          "after_ns": [
+            359992600,
+            354666000,
+            365267300,
+            349717300
+          ]
+        },
+        "EO-geometric-500-t30": {
+          "signature": "4cb3579469a6fe02f38c7c470c4522c923885a1282972a50c3c0ff35e4320c62",
+          "before_ns": [
+            262431600,
+            277107000,
+            262086100,
+            267025900
+          ],
+          "after_ns": [
+            263451200,
+            267818800,
+            267385500,
+            267898300
+          ]
+        },
+        "EO-geometric-500-t60": {
+          "signature": "548f4d10d45561ca0b718e3a3fc26ed92c3161664c09f159318f66100c0c3b31",
+          "before_ns": [
+            223307700,
+            237918400,
+            221197700,
+            224338700
+          ],
+          "after_ns": [
+            227007600,
+            230093000,
+            226717100,
+            225997200
+          ]
+        },
+        "EO-random-500-t0": {
+          "signature": "0a3e89f4a2ce95d0f000c5b0a0f82623794a35390a7a213181e0ebdbd247cafa",
+          "before_ns": [
+            929296000,
+            908965400,
+            914484900,
+            941231600
+          ],
+          "after_ns": [
+            891678700,
+            911508400,
+            904671000,
+            897333400
+          ]
+        },
+        "EO-random-500-t30": {
+          "signature": "cd8485852146917cf6d8e694bf0249e96a79e13628a78f12d6d71bf34188cafd",
+          "before_ns": [
+            766847200,
+            763361300,
+            762476700,
+            768662400
+          ],
+          "after_ns": [
+            752909100,
+            778287200,
+            755956100,
+            775052100
+          ]
+        },
+        "EO-random-500-t60": {
+          "signature": "f1738dae548158c10befb1e27d3bcdaaa1774d4456bde9c28ff67cb21acb0a9a",
+          "before_ns": [
+            723500900,
+            719744400,
+            726959500,
+            721830600
+          ],
+          "after_ns": [
+            747153700,
+            740731700,
+            738366500,
+            727552100
+          ]
+        }
+      }
+    },
+    "single": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "48d8338620fa509e127d62543ce4fdffa76e5c0be7238fa5d44bfe293e06d6a6"
+      },
+      "cases": {
+        "EO-random-500-t30": {
+          "signature": "cd8485852146917cf6d8e694bf0249e96a79e13628a78f12d6d71bf34188cafd",
+          "before_ns": [
+            1543695300,
+            1512022900,
+            1492278300,
+            1466770900
+          ],
+          "after_ns": [
+            1648813400,
+            1587240700,
+            1557458600,
+            1427843700
+          ]
+        },
+        "E1-t0-T0": {
+          "signature": "051f77a835f9fb3905761f9606559d4896e4fb15da7174019827eccc8e3ed672",
+          "before_ns": [
+            352344000,
+            327698900,
+            322205000,
+            323911400
+          ],
+          "after_ns": [
+            292954900,
+            285690200,
+            280153100,
+            285597400
+          ]
+        },
+        "E1-t0-T30": {
+          "signature": "86e13f2ab7cf70c583db550683f37c5db6ced4c3f283b09d83b9240ab895f7f4",
+          "before_ns": [
+            341858800,
+            342313000,
+            320515600,
+            307346800
+          ],
+          "after_ns": [
+            283164900,
+            286679000,
+            276351600,
+            245701500
+          ]
+        },
+        "E1-t0-T80": {
+          "signature": "589b4445a65eb09cbbed1b9618c5df49540d6efd0479c9156d8c3a46c1f9cd0f",
+          "before_ns": [
+            755082500,
+            732290500,
+            781494600,
+            767077900
+          ],
+          "after_ns": [
+            795400900,
+            766765000,
+            812993500,
+            747116500
+          ]
+        },
+        "E1-t30-T0": {
+          "signature": "d76f0da8b3e7f9cd6e10675359ebefd754794853cde7f36fc14b563e7e5500ce",
+          "before_ns": [
+            292014400,
+            278545500,
+            300694900,
+            277613900
+          ],
+          "after_ns": [
+            192173600,
+            190723400,
+            189336500,
+            196728400
+          ]
+        },
+        "E1-t30-T30": {
+          "signature": "0834a873a705c8b22b0400432bf1d906ce6eeb30f7cb08012e2153a2144aa6d1",
+          "before_ns": [
+            387700000,
+            376681500,
+            385291500,
+            364335700
+          ],
+          "after_ns": [
+            345897900,
+            341566700,
+            346150700,
+            336157100
+          ]
+        },
+        "E1-t30-T80": {
+          "signature": "442b50bdd155c6b77ce9572547773f8b4878043336c279cc3aaf26d7668e0c72",
+          "before_ns": [
+            609764200,
+            595102500,
+            576059100,
+            560497700
+          ],
+          "after_ns": [
+            622037800,
+            611436700,
+            603985500,
+            575957300
+          ]
+        },
+        "E1-t60-T0": {
+          "signature": "913eeea35afd86999a54670d9fb1a70ca34248d86b9302cfb0d910c905826ada",
+          "before_ns": [
+            233663200,
+            216203300,
+            265116400,
+            268077800
+          ],
+          "after_ns": [
+            135095600,
+            143589500,
+            155566200,
+            176087600
+          ]
+        },
+        "E1-t60-T30": {
+          "signature": "a65a4e03d3e30a1491682c383fee34a2f58ecac5f2919c5740c889bc6cb5934e",
+          "before_ns": [
+            359006000,
+            380438800,
+            389271100,
+            381124600
+          ],
+          "after_ns": [
+            345204000,
+            353770900,
+            331191500,
+            356206800
+          ]
+        },
+        "E1-t60-T80": {
+          "signature": "0d35c6baaed8151b7c830a88567804de6f20b534db887bd919d89b23db006232",
+          "before_ns": [
+            557445500,
+            519736500,
+            504755000,
+            530717700
+          ],
+          "after_ns": [
+            591292400,
+            514421100,
+            514301300,
+            552828900
+          ]
+        }
+      }
+    },
+    "dual": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "af1d978f8d230b32a6aa88aa8cbab626a6354b5b72727e26a2bef4b3f80be256"
+      },
+      "cases": {
+        "EO-random-500-t30": {
+          "signature": "cd8485852146917cf6d8e694bf0249e96a79e13628a78f12d6d71bf34188cafd",
+          "before_ns": [
+            1322117300,
+            1149979600,
+            839630000,
+            838459000
+          ],
+          "after_ns": [
+            1290059600,
+            1311382500,
+            882654500,
+            862906300
+          ]
+        },
+        "E1-t0-T0": {
+          "signature": "051f77a835f9fb3905761f9606559d4896e4fb15da7174019827eccc8e3ed672",
+          "before_ns": [
+            205190400,
+            193150500,
+            206014900,
+            205924500
+          ],
+          "after_ns": [
+            129109500,
+            126444400,
+            150126400,
+            143071600
+          ]
+        },
+        "E1-t0-T30": {
+          "signature": "86e13f2ab7cf70c583db550683f37c5db6ced4c3f283b09d83b9240ab895f7f4",
+          "before_ns": [
+            195931100,
+            194413900,
+            198720000,
+            205313700
+          ],
+          "after_ns": [
+            132842100,
+            175000400,
+            132762900,
+            134896700
+          ]
+        },
+        "E1-t0-T80": {
+          "signature": "589b4445a65eb09cbbed1b9618c5df49540d6efd0479c9156d8c3a46c1f9cd0f",
+          "before_ns": [
+            488348700,
+            533805100,
+            480443300,
+            477723000
+          ],
+          "after_ns": [
+            522708500,
+            531544600,
+            513383000,
+            490727800
+          ]
+        },
+        "E1-t30-T0": {
+          "signature": "d76f0da8b3e7f9cd6e10675359ebefd754794853cde7f36fc14b563e7e5500ce",
+          "before_ns": [
+            192988600,
+            189746600,
+            189380700,
+            186937100
+          ],
+          "after_ns": [
+            122420500,
+            122826800,
+            123934000,
+            124448900
+          ]
+        },
+        "E1-t30-T30": {
+          "signature": "0834a873a705c8b22b0400432bf1d906ce6eeb30f7cb08012e2153a2144aa6d1",
+          "before_ns": [
+            256896100,
+            248366100,
+            252632900,
+            242707400
+          ],
+          "after_ns": [
+            229363700,
+            224594000,
+            225853000,
+            229940300
+          ]
+        },
+        "E1-t30-T80": {
+          "signature": "442b50bdd155c6b77ce9572547773f8b4878043336c279cc3aaf26d7668e0c72",
+          "before_ns": [
+            376722500,
+            382332500,
+            382345400,
+            373494600
+          ],
+          "after_ns": [
+            381673400,
+            399277100,
+            383103600,
+            377050700
+          ]
+        },
+        "E1-t60-T0": {
+          "signature": "913eeea35afd86999a54670d9fb1a70ca34248d86b9302cfb0d910c905826ada",
+          "before_ns": [
+            142098900,
+            134115900,
+            139263100,
+            139052500
+          ],
+          "after_ns": [
+            63949700,
+            64261800,
+            63161600,
+            63464200
+          ]
+        },
+        "E1-t60-T30": {
+          "signature": "a65a4e03d3e30a1491682c383fee34a2f58ecac5f2919c5740c889bc6cb5934e",
+          "before_ns": [
+            219443200,
+            220146800,
+            219672200,
+            215553100
+          ],
+          "after_ns": [
+            201414900,
+            202133400,
+            207986900,
+            204444300
+          ]
+        },
+        "E1-t60-T80": {
+          "signature": "0d35c6baaed8151b7c830a88567804de6f20b534db887bd919d89b23db006232",
+          "before_ns": [
+            308227100,
+            318381100,
+            307919000,
+            307206800
+          ],
+          "after_ns": [
+            314604400,
+            322046300,
+            316400900,
+            319173600
+          ]
+        }
+      }
+    },
+    "native": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "00d450fa13976d051cebadbd82071628609737fb4947f34922cb9605e15bbdf0"
+      },
+      "cases": {
+        "A-cold-flip": {
+          "signature": "a0916d64166fc231de1d1e6f5e24d54c787546e6f3eb7fcf5b1b149c8426d38f",
+          "before_ns": [
+            14284100,
+            14533400,
+            13272000,
+            14001600
+          ],
+          "after_ns": [
+            16946600,
+            13426000,
+            16362500,
+            13651000
+          ]
+        },
+        "A-hot-swap": {
+          "signature": "5ff90733820ef3b3ea6df434ecb2beddea36aa99ce085756d6169132a914a299",
+          "before_ns": [
+            98674200,
+            103274000,
+            99455200,
+            97124800
+          ],
+          "after_ns": [
+            99630300,
+            97118800,
+            96488800,
+            98015300
+          ]
+        },
+        "A-mid-flip": {
+          "signature": "8d10c07c759c645edb6fc017f4ae7b244dc214f6a44fdaf3c68d5fc581f43ad7",
+          "before_ns": [
+            19184300,
+            18960100,
+            20571300,
+            21952000
+          ],
+          "after_ns": [
+            19630900,
+            22092300,
+            22643300,
+            19474900
+          ]
+        },
+        "A-mid-swap": {
+          "signature": "8d403ead41af60fe51bed77b04c2416879f5eba9671b1d144f901b110ea5841e",
+          "before_ns": [
+            39949100,
+            39818700,
+            41169400,
+            41003200
+          ],
+          "after_ns": [
+            39150900,
+            40576200,
+            38528200,
+            39054200
+          ]
+        },
+        "A-eo-flip": {
+          "signature": "78df06eb2e8575e690f17e06cf3db07d62afff8735663068d94d0e9ec59dea5a",
+          "before_ns": [
+            244069900,
+            240993100,
+            242663400,
+            256846400
+          ],
+          "after_ns": [
+            235787800,
+            231904400,
+            231757400,
+            236597200
+          ]
+        },
+        "A-eo-swap": {
+          "signature": "4cb3579469a6fe02f38c7c470c4522c923885a1282972a50c3c0ff35e4320c62",
+          "before_ns": [
+            265170800,
+            266478000,
+            262312300,
+            264405500
+          ],
+          "after_ns": [
+            248092800,
+            245471400,
+            259502700,
+            253836600
+          ]
+        },
+        "A-eo-flat": {
+          "signature": "a7e795f944656eaddbc50ee20d52f308475907a17f6436ad05c1ccb05604deee",
+          "before_ns": [
+            302532700,
+            309059800,
+            305004600,
+            308709400
+          ],
+          "after_ns": [
+            298334100,
+            294960000,
+            287089200,
+            291039200
+          ]
+        },
+        "A-eo-greedy": {
+          "signature": "2d27672fd0d1975e2ff9655f6d018f44e5f46c489b1d2b06e960e1c2f994587b",
+          "before_ns": [
+            108416000,
+            103748300,
+            100331000,
+            106252800
+          ],
+          "after_ns": [
+            98697600,
+            98253800,
+            101073700,
+            99416000
+          ]
+        },
+        "B-random-k1": {
+          "signature": "f52c5280ff6571b0d1989be40f4d3c787e3542462529217b0364f1ca89309382",
+          "before_ns": [
+            75160600,
+            71363700,
+            76264200,
+            77016400
+          ],
+          "after_ns": [
+            75596700,
+            71759400,
+            74816900,
+            80065300
+          ]
+        },
+        "B-random-k32": {
+          "signature": "c8030eda0aa533d074c74f62652de7e03428be95a1d543817f3c0637a41d47c7",
+          "before_ns": [
+            350569200,
+            363632900,
+            348463200,
+            352758300
+          ],
+          "after_ns": [
+            369312800,
+            360631900,
+            351129800,
+            356268700
+          ]
+        },
+        "B-all-average": {
+          "signature": "530eb69435f85b68b79c1e13c47bed47f43bc69e1710851c871d9bd440fbd6e9",
+          "before_ns": [
+            578860500,
+            576296200,
+            569098300,
+            583283000
+          ],
+          "after_ns": [
+            576935900,
+            562150400,
+            583870900,
+            589067300
+          ]
+        },
+        "C-mul-zero": {
+          "signature": "511cbb8219e8ce31bc43ab741d79fd3adeb3b6298c294ce612f2c71e646581fa",
+          "before_ns": [
+            466316500,
+            464071300,
+            466980600,
+            490689000
+          ],
+          "after_ns": [
+            447741500,
+            454235500,
+            458474200,
+            448065000
+          ]
+        },
+        "C-mul-half": {
+          "signature": "fa9e078dfe4fb97ffb5ff3620dfe04bb46a7ff8289c87b45208be4da2d277c48",
+          "before_ns": [
+            170570300,
+            164959100,
+            162549700,
+            160136600
+          ],
+          "after_ns": [
+            153443000,
+            158682500,
+            153492000,
+            152453100
+          ]
+        },
+        "C-add-zero": {
+          "signature": "41b709e1e8511d6d4035b9a01138e8c997430fb7ffb450fe49c82692de7613a5",
+          "before_ns": [
+            114467400,
+            121080300,
+            119074600,
+            117118600
+          ],
+          "after_ns": [
+            106192600,
+            104699000,
+            109884500,
+            107356200
+          ]
+        },
+        "C-add-high": {
+          "signature": "cf5923d89739248d0f3bf41027e1166ac2b1a3b355e73cac45b7fe3648f1816a",
+          "before_ns": [
+            236720200,
+            244764800,
+            244611600,
+            236428900
+          ],
+          "after_ns": [
+            232236500,
+            227577900,
+            226333400,
+            238636500
+          ]
+        }
+      }
+    },
+    "pgo": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "962e1bc81f1d817f0c843eac9879cf2a6c7b3aa69ef9799388afc0cabd3e9a02"
+      },
+      "cases": {
+        "A-cold-flip": {
+          "signature": "a0916d64166fc231de1d1e6f5e24d54c787546e6f3eb7fcf5b1b149c8426d38f",
+          "before_ns": [
+            13882900,
+            14395900,
+            14992200,
+            14382900
+          ],
+          "after_ns": [
+            11124800,
+            11302700,
+            11023500,
+            11518700
+          ]
+        },
+        "A-hot-swap": {
+          "signature": "5ff90733820ef3b3ea6df434ecb2beddea36aa99ce085756d6169132a914a299",
+          "before_ns": [
+            97641900,
+            97221400,
+            96747100,
+            98465900
+          ],
+          "after_ns": [
+            94247800,
+            94603400,
+            102229000,
+            96585500
+          ]
+        },
+        "A-mid-flip": {
+          "signature": "8d10c07c759c645edb6fc017f4ae7b244dc214f6a44fdaf3c68d5fc581f43ad7",
+          "before_ns": [
+            19064600,
+            20442900,
+            20546800,
+            19051500
+          ],
+          "after_ns": [
+            16702100,
+            15969000,
+            16501900,
+            16119100
+          ]
+        },
+        "A-mid-swap": {
+          "signature": "8d403ead41af60fe51bed77b04c2416879f5eba9671b1d144f901b110ea5841e",
+          "before_ns": [
+            41567600,
+            39503900,
+            39990800,
+            38388600
+          ],
+          "after_ns": [
+            43368600,
+            38590700,
+            40894400,
+            43459300
+          ]
+        },
+        "A-eo-flip": {
+          "signature": "78df06eb2e8575e690f17e06cf3db07d62afff8735663068d94d0e9ec59dea5a",
+          "before_ns": [
+            242684100,
+            239778300,
+            248470200,
+            247913700
+          ],
+          "after_ns": [
+            236333600,
+            235070800,
+            234233900,
+            241403500
+          ]
+        },
+        "A-eo-swap": {
+          "signature": "4cb3579469a6fe02f38c7c470c4522c923885a1282972a50c3c0ff35e4320c62",
+          "before_ns": [
+            276212400,
+            262356400,
+            262815700,
+            271763500
+          ],
+          "after_ns": [
+            251634500,
+            246993600,
+            248962800,
+            246392600
+          ]
+        },
+        "A-eo-flat": {
+          "signature": "a7e795f944656eaddbc50ee20d52f308475907a17f6436ad05c1ccb05604deee",
+          "before_ns": [
+            306430400,
+            305522800,
+            305498700,
+            308060900
+          ],
+          "after_ns": [
+            286417500,
+            292529900,
+            303952600,
+            295996400
+          ]
+        },
+        "A-eo-greedy": {
+          "signature": "2d27672fd0d1975e2ff9655f6d018f44e5f46c489b1d2b06e960e1c2f994587b",
+          "before_ns": [
+            105304800,
+            101764300,
+            106338400,
+            103211900
+          ],
+          "after_ns": [
+            103486700,
+            105833300,
+            98950200,
+            99907500
+          ]
+        },
+        "B-random-k1": {
+          "signature": "f52c5280ff6571b0d1989be40f4d3c787e3542462529217b0364f1ca89309382",
+          "before_ns": [
+            71212900,
+            74696200,
+            72755200,
+            72884200
+          ],
+          "after_ns": [
+            55508000,
+            56441000,
+            59934900,
+            57598500
+          ]
+        },
+        "B-random-k32": {
+          "signature": "c8030eda0aa533d074c74f62652de7e03428be95a1d543817f3c0637a41d47c7",
+          "before_ns": [
+            349481400,
+            350444300,
+            350230500,
+            354575200
+          ],
+          "after_ns": [
+            304714900,
+            301993400,
+            304743000,
+            306250900
+          ]
+        },
+        "B-all-average": {
+          "signature": "530eb69435f85b68b79c1e13c47bed47f43bc69e1710851c871d9bd440fbd6e9",
+          "before_ns": [
+            567932300,
+            577420800,
+            563735700,
+            566839200
+          ],
+          "after_ns": [
+            667159100,
+            681729900,
+            682210500,
+            664716300
+          ]
+        },
+        "C-mul-zero": {
+          "signature": "511cbb8219e8ce31bc43ab741d79fd3adeb3b6298c294ce612f2c71e646581fa",
+          "before_ns": [
+            472448600,
+            483431000,
+            468967500,
+            482213200
+          ],
+          "after_ns": [
+            459829700,
+            461644100,
+            462324000,
+            474008900
+          ]
+        },
+        "C-mul-half": {
+          "signature": "fa9e078dfe4fb97ffb5ff3620dfe04bb46a7ff8289c87b45208be4da2d277c48",
+          "before_ns": [
+            158378400,
+            162044800,
+            157179200,
+            156853700
+          ],
+          "after_ns": [
+            148052800,
+            156824400,
+            149155600,
+            147026000
+          ]
+        },
+        "C-add-zero": {
+          "signature": "41b709e1e8511d6d4035b9a01138e8c997430fb7ffb450fe49c82692de7613a5",
+          "before_ns": [
+            115133500,
+            120471000,
+            113970900,
+            122096700
+          ],
+          "after_ns": [
+            106978500,
+            100480400,
+            100514700,
+            103142900
+          ]
+        },
+        "C-add-high": {
+          "signature": "cf5923d89739248d0f3bf41027e1166ac2b1a3b355e73cac45b7fe3648f1816a",
+          "before_ns": [
+            242398600,
+            236399800,
+            247767400,
+            240206200
+          ],
+          "after_ns": [
+            227478400,
+            227615100,
+            224268000,
+            228063000
+          ]
+        }
+      }
+    },
+    "shipping": {
+      "binaries_sha256": {
+        "before": "c817d8f2cb895ef442701990ff6dae8fc7c3e93470b1cf198a7fe63cdc44ea2a",
+        "after": "f8943d9fa3d4933bd16122f60059162c40dbe0d66f9f2645173530ca95b3cfc4"
+      },
+      "cases": {
+        "EO-random-124-t0": {
+          "signature": "d05efd886d839a0e02edb344b7b011c2d3921ef5f43e99e992302d0731729fb7",
+          "before_ns": [
+            456827500,
+            489673400,
+            464003100,
+            462838600
+          ],
+          "after_ns": [
+            455878500,
+            477772900,
+            470464900,
+            469852200
+          ]
+        },
+        "EO-random-124-t30": {
+          "signature": "628bae89a9e025b83a7a912b00ef8d4299eb586f753994844fc4c1bd8e5eb3a3",
+          "before_ns": [
+            406878700,
+            462267900,
+            402372300,
+            387716900
+          ],
+          "after_ns": [
+            414440400,
+            466485000,
+            467977500,
+            385275800
+          ]
+        },
+        "EO-random-124-t60": {
+          "signature": "149f641693af5e38cae04ab6fc2f5bd858c0d54651929fb4b2380669868d4a79",
+          "before_ns": [
+            299275500,
+            287177300,
+            294227000,
+            291860500
+          ],
+          "after_ns": [
+            305730400,
+            310106300,
+            321756400,
+            329624200
+          ]
+        },
+        "EO-geometric-500-t0": {
+          "signature": "69fc51c2689d278f250eb2cfb13a89ddc8281f6228b33ac27691481a7a30bf7a",
+          "before_ns": [
+            553679300,
+            542774000,
+            588821100,
+            529491600
+          ],
+          "after_ns": [
+            551788500,
+            535045400,
+            553323500,
+            544187000
+          ]
+        },
+        "EO-geometric-500-t30": {
+          "signature": "4cb3579469a6fe02f38c7c470c4522c923885a1282972a50c3c0ff35e4320c62",
+          "before_ns": [
+            388770300,
+            431964300,
+            392437200,
+            396538700
+          ],
+          "after_ns": [
+            401232200,
+            401825000,
+            452465000,
+            440924200
+          ]
+        },
+        "EO-geometric-500-t60": {
+          "signature": "548f4d10d45561ca0b718e3a3fc26ed92c3161664c09f159318f66100c0c3b31",
+          "before_ns": [
+            404083500,
+            340538000,
+            362001700,
+            394334600
+          ],
+          "after_ns": [
+            406838400,
+            357626000,
+            363189000,
+            416453000
+          ]
+        },
+        "EO-random-500-t0": {
+          "signature": "0a3e89f4a2ce95d0f000c5b0a0f82623794a35390a7a213181e0ebdbd247cafa",
+          "before_ns": [
+            1216048400,
+            1087399200,
+            1113323600,
+            1112187900
+          ],
+          "after_ns": [
+            1192892300,
+            1119033800,
+            1127217000,
+            1074646800
+          ]
+        },
+        "EO-random-500-t30": {
+          "signature": "cd8485852146917cf6d8e694bf0249e96a79e13628a78f12d6d71bf34188cafd",
+          "before_ns": [
+            847933700,
+            870660300,
+            929431100,
+            910616000
+          ],
+          "after_ns": [
+            894145500,
+            911952100,
+            1012447400,
+            982845300
+          ]
+        },
+        "EO-random-500-t60": {
+          "signature": "f1738dae548158c10befb1e27d3bcdaaa1774d4456bde9c28ff67cb21acb0a9a",
+          "before_ns": [
+            773830700,
+            874893700,
+            773717900,
+            892478500
+          ],
+          "after_ns": [
+            822398400,
+            802545800,
+            803292100,
+            799596300
+          ]
+        },
+        "E1-t0-T0": {
+          "signature": "051f77a835f9fb3905761f9606559d4896e4fb15da7174019827eccc8e3ed672",
+          "before_ns": [
+            212558300,
+            236985000,
+            211155300,
+            240891800
+          ],
+          "after_ns": [
+            141535200,
+            143169200,
+            133151800,
+            134232200
+          ]
+        },
+        "E1-t0-T30": {
+          "signature": "86e13f2ab7cf70c583db550683f37c5db6ced4c3f283b09d83b9240ab895f7f4",
+          "before_ns": [
+            205295900,
+            206151300,
+            211149400,
+            204099800
+          ],
+          "after_ns": [
+            159918700,
+            136978400,
+            134947900,
+            145793500
+          ]
+        },
+        "E1-t0-T80": {
+          "signature": "589b4445a65eb09cbbed1b9618c5df49540d6efd0479c9156d8c3a46c1f9cd0f",
+          "before_ns": [
+            512200100,
+            519149500,
+            507219100,
+            480129000
+          ],
+          "after_ns": [
+            532486900,
+            532789400,
+            534548800,
+            513116000
+          ]
+        },
+        "E1-t30-T0": {
+          "signature": "d76f0da8b3e7f9cd6e10675359ebefd754794853cde7f36fc14b563e7e5500ce",
+          "before_ns": [
+            198375900,
+            198889400,
+            205408600,
+            190162900
+          ],
+          "after_ns": [
+            150813100,
+            135119000,
+            125689600,
+            125341900
+          ]
+        },
+        "E1-t30-T30": {
+          "signature": "0834a873a705c8b22b0400432bf1d906ce6eeb30f7cb08012e2153a2144aa6d1",
+          "before_ns": [
+            252998900,
+            250146500,
+            267259700,
+            365462900
+          ],
+          "after_ns": [
+            221379000,
+            220072300,
+            221337600,
+            612546200
+          ]
+        },
+        "E1-t30-T80": {
+          "signature": "442b50bdd155c6b77ce9572547773f8b4878043336c279cc3aaf26d7668e0c72",
+          "before_ns": [
+            403682700,
+            422665400,
+            419408800,
+            374684900
+          ],
+          "after_ns": [
+            395993000,
+            393177000,
+            400044200,
+            376884800
+          ]
+        },
+        "E1-t60-T0": {
+          "signature": "913eeea35afd86999a54670d9fb1a70ca34248d86b9302cfb0d910c905826ada",
+          "before_ns": [
+            152353700,
+            143492800,
+            154679000,
+            150984000
+          ],
+          "after_ns": [
+            68616700,
+            67042600,
+            69904200,
+            63982400
+          ]
+        },
+        "E1-t60-T30": {
+          "signature": "a65a4e03d3e30a1491682c383fee34a2f58ecac5f2919c5740c889bc6cb5934e",
+          "before_ns": [
+            218451800,
+            215580500,
+            227366700,
+            220090000
+          ],
+          "after_ns": [
+            205642900,
+            203659500,
+            219258900,
+            203165000
+          ]
+        },
+        "E1-t60-T80": {
+          "signature": "0d35c6baaed8151b7c830a88567804de6f20b534db887bd919d89b23db006232",
+          "before_ns": [
+            310860300,
+            329604200,
+            342335100,
+            305257000
+          ],
+          "after_ns": [
+            323991900,
+            311332300,
+            313399500,
+            323560200
+          ]
+        }
+      }
+    }
+  },
+  "paired_cli": {
+    "shipping-cli": {
+      "threads": 4,
+      "spec": {
+        "schema_version": 1,
+        "name": "eo-sa-baseline-e1-geometric-n250-d10",
+        "run_seeds": [
+          0,
+          1
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              250
+            ],
+            "expected_degrees": [
+              10.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo_sa",
+            "taus": [
+              0.0,
+              1.5,
+              3.0
+            ],
+            "temperatures": [
+              0.03162277660168379,
+              1.0,
+              316.22776601683796
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      },
+      "spec_sha256": "6744e3ca9855ef10bf2eaf131219798d70ec4c35486fb5bab61d9089df1a291b",
+      "binaries_sha256": {
+        "before": "c6854b0356784d7c262c81ad3f367293f7bca4e853b78d0e792858fd5ea68d5c",
+        "after": "372955ab82e6b95d0a5c460cc44985aa4c01a3a66ca957ed7ac4d765a9887ed6"
+      },
+      "signature": "224b6ea6b170e0d032a7d42d5d11eb2a2a51c9f56c874f54f7a96d22209026b7",
+      "elapsed_ns": {
+        "before": [
+          1525170600,
+          1730072599,
+          1635380799,
+          1502169099
+        ],
+        "after": [
+          1427592099,
+          1409141300,
+          1541664399,
+          1501460600
+        ]
+      }
+    },
+    "pgo-cli": {
+      "threads": 1,
+      "spec": {
+        "schema_version": 1,
+        "name": "performance-recovery-subset",
+        "run_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "neighborhoods": [
+          "swap"
+        ],
+        "problem": {
+          "alpha": 0.05
+        },
+        "budget": {
+          "max_steps": 1000000
+        },
+        "measurement": {
+          "schedule": "logarithmic",
+          "basin": "real",
+          "best_basin": true,
+          "max_basin_steps": 10000,
+          "diagnostics": false
+        },
+        "graphs": [
+          {
+            "kind": "geometric",
+            "node_counts": [
+              500
+            ],
+            "expected_degrees": [
+              5.0
+            ],
+            "seeds": [
+              0
+            ]
+          }
+        ],
+        "solvers": [
+          {
+            "kind": "eo",
+            "taus": [
+              1.5
+            ],
+            "fitnesses": [
+              {
+                "kind": "default",
+                "params": {}
+              }
+            ]
+          }
+        ]
+      },
+      "spec_sha256": "e6fd7fe74256596a502560259b3d64edcd15c76d3a783537c89dbe33e379e9a7",
+      "binaries_sha256": {
+        "before": "c6854b0356784d7c262c81ad3f367293f7bca4e853b78d0e792858fd5ea68d5c",
+        "after": "4cdbdbf448eee4aa5f579121d39eac407e34858c477cc50eb797657f06103d97"
+      },
+      "signature": "1b7ab94f5d1d1acaf4bb428731e0bf5c538a0fd985f092bc085273b962ad4add",
+      "elapsed_ns": {
+        "before": [
+          2215977200,
+          2185817600,
+          2183383799,
+          2175876000
+        ],
+        "after": [
+          2120811100,
+          2141361000,
+          2095975700,
+          2071430600
+        ]
+      }
+    }
+  }
+}

@@ -117,6 +117,23 @@ fn conditional_choice(eligible: &[Eligible], total: f64, u2: f64) -> (usize, usi
     }
 }
 
+/// EO-SA's distributions for the unchanged built-in swap ranking.
+/// The first side lives in `Eo::eligible`; the other is allocated lazily.
+#[derive(Default)]
+pub(super) struct ConditionalCache {
+    first: Option<(bool, usize, f64)>,
+    other: Option<(usize, f64)>,
+    other_eligible: Vec<Eligible>,
+}
+
+impl ConditionalCache {
+    /// The owner calls this after every accepted move, before another select.
+    pub(super) fn invalidate(&mut self) {
+        self.first = None;
+        self.other = None;
+    }
+}
+
 /// Per-job EO selection state: the fixed weights and the vertex ranking.
 pub(super) struct Eo {
     cum: Vec<f64>,
@@ -230,6 +247,60 @@ impl Eo {
                 Move::Swap(first, second)
             }
         })
+    }
+
+    /// Select for EO-SA, reusing distributions only for a built-in swap.
+    ///
+    /// The engine owns the cache and invalidates it after each accepted move.
+    /// Between rejections the partition and built-in index are immutable.
+    /// Do not interleave uncached swap selections: they overwrite `eligible`.
+    pub(super) fn select_cached(
+        &mut self,
+        graph: &Graph,
+        state: &PartitionState,
+        rng: &mut Mt19937GenRand64,
+        fitness_values: &mut u64,
+        cache: &mut ConditionalCache,
+    ) -> Result<Move> {
+        if self.neighborhood != Neighborhood::Swap || !matches!(self.ranker, Ranker::Index(_)) {
+            return self.select(graph, state, self.neighborhood, rng, fitness_values);
+        }
+        if state.partition().is_empty() {
+            return Err(Error::msg(EMPTY_DISTRIBUTION));
+        }
+        let order = self.ranker.order(state);
+        let first = order.first(&self.cum, rng.r#gen::<f64>());
+        let opposite = !state.partition()[first];
+        let use_other = cache.first.is_some_and(|(side, _, _)| side != opposite);
+        let (entries, count, total) = if use_other {
+            let (count, total) = match cache.other {
+                Some(result) => result,
+                None => {
+                    cache
+                        .other_eligible
+                        .resize(self.eligible.len(), Eligible::default());
+                    let result =
+                        order.conditional_blocks(&self.cum, &mut cache.other_eligible, opposite)?;
+                    cache.other = Some(result);
+                    result
+                }
+            };
+            (&cache.other_eligible, count, total)
+        } else {
+            let (count, total) = match cache.first {
+                Some((_, count, total)) => (count, total),
+                None => {
+                    let result =
+                        order.conditional_blocks(&self.cum, &mut self.eligible, opposite)?;
+                    cache.first = Some((opposite, result.0, result.1));
+                    result
+                }
+            };
+            (&self.eligible, count, total)
+        };
+        let second = order.second(&entries[..count], opposite, total, rng.r#gen::<f64>());
+        debug_assert_eq!(state.partition()[second], opposite);
+        Ok(Move::Swap(first, second))
     }
 
     /// Update the ranking after `mv` was applied to `state`.

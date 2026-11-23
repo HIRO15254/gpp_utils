@@ -1,4 +1,4 @@
-use super::eo::Eo;
+use super::eo::{ConditionalCache, Eo};
 use super::metropolis::MetropolisFactor;
 use crate::error::{Error, Result};
 use crate::experiment::config::{Condition, Neighborhood, SmoothingSpec, SolverSpec};
@@ -65,6 +65,8 @@ pub struct Engine<'a> {
     /// Metropolis acceptance draws of `eo_sa`; `None` for the other solvers.
     accept_rng: Option<Mt19937GenRand64>,
     eo: Option<Eo>,
+    /// EO-SA swap scratch; invalidated only at its accepted-move boundary.
+    eo_sa_cache: ConditionalCache,
     /// `(-delta / t).exp()` of the real-objective SA and of EO-SA at the
     /// job's temperature; `None` for the other solvers.
     metropolis: Option<MetropolisFactor>,
@@ -168,6 +170,7 @@ impl<'a> Engine<'a> {
                 ])
             }),
             eo: None,
+            eo_sa_cache: ConditionalCache::default(),
             metropolis: match kind {
                 Kind::SaReal(t) | Kind::EoSa(t) => Some(MetropolisFactor::new(t)),
                 _ => None,
@@ -546,12 +549,12 @@ impl<'a> Engine<'a> {
             .eo
             .as_mut()
             .expect("EO-SA conditions initialize the EO selector");
-        let mv = eo.select(
+        let mv = eo.select_cached(
             self.graph,
             &self.state,
-            self.condition.neighborhood,
             &mut self.select_rng,
             &mut self.fitness_values,
+            &mut self.eo_sa_cache,
         )?;
         cancel.check()?;
         let next = smoothing::move_score(&self.state, self.graph, mv, self.condition.alpha);
@@ -573,6 +576,7 @@ impl<'a> Engine<'a> {
         if accept {
             smoothing::apply(&mut self.state, self.graph, mv);
             eo.applied(self.graph, &self.state, mv, &mut self.fitness_values);
+            self.eo_sa_cache.invalidate();
             self.search_evaluation = next;
             self.applied_moves += 1;
         }
