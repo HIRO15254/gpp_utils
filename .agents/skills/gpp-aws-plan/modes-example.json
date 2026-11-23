@@ -1,0 +1,14 @@
+{
+  "deadline_hours": 0.005,
+  "jobs": [{"name": "shard", "count": 2}],
+  "candidates": [{
+    "id": "illustrative-vm",
+    "market": "on_demand",
+    "max_instances": 1,
+    "price_per_hour": 1,
+    "worker_scaling": {
+      "workers": [1, 2],
+      "samples": {"shard": {"1": [6, 6, 6], "2": [8, 8, 8]}}
+    }
+  }]
+}

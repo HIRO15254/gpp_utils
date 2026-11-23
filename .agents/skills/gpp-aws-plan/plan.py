@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 
+from scaling import estimate
+
 class SearchLimitError(Exception):
     """Planning stopped without a feasibility conclusion."""
 
@@ -33,6 +35,70 @@ def json_fraction(value):
         return str(value)
     raise TypeError(f'Cannot serialize {type(value).__name__}')
 
+def mode_count(candidate):
+    scaling = candidate.get('worker_scaling')
+    if scaling is None:
+        if 'worker_scaling' in candidate:
+            raise ValueError('worker_scaling must be an object')
+        return 1
+    if not isinstance(scaling, dict) or not isinstance(scaling.get('workers'), list) or not scaling['workers']:
+        raise ValueError('worker_scaling.workers must be a nonempty array')
+    policy = scaling.get('policy', 'fixed')
+    if policy not in ('fixed', 'per_shard'):
+        raise ValueError('worker_scaling.policy must be fixed or per_shard')
+    if policy == 'per_shard' and len(scaling['workers']) > 128:
+        raise ValueError('worker_scaling has too many requested counts for per_shard (limit 128)')
+    return 1 if policy == 'per_shard' else len(scaling['workers'])
+
+
+def expand_candidates(candidates, names):
+    """Expand worker modes without changing physical IDs or their instance caps."""
+
+    expanded = []
+    ids = set()
+    for candidate in candidates:
+        cid = candidate['id']
+        if not isinstance(cid, str) or not cid or cid in ids:
+            raise ValueError('candidate IDs must be nonempty and unique')
+        ids.add(cid)
+        scaling = candidate.get('worker_scaling')
+        if scaling is None:
+            if 'worker_scaling' in candidate:
+                raise ValueError(f'{cid}.worker_scaling must be an object')
+            expanded.append((candidate, None, None))
+            continue
+        if not isinstance(scaling, dict) or not {'workers', 'samples'} <= set(scaling) or set(scaling) - {'workers', 'samples', 'policy'}:
+            raise ValueError(f'{cid}.worker_scaling must contain workers and samples, with optional policy')
+        if 'seconds_per_job' in candidate or 'slots_per_instance' in candidate:
+            raise ValueError(f'{cid}: worker_scaling cannot be combined with slots or durations')
+        workers, samples = scaling['workers'], scaling['samples']
+        if not isinstance(workers, list) or not workers:
+            raise ValueError(f'{cid}.worker_scaling.workers must be a nonempty array')
+        for worker in workers:
+            positive_int(worker, f'{cid}.worker_scaling.workers')
+        if len(set(workers)) != len(workers):
+            raise ValueError(f'{cid}.worker_scaling.workers must be unique')
+        if not isinstance(samples, dict) or set(samples) != set(names):
+            raise ValueError(f'{cid}.worker_scaling.samples must match job names exactly')
+        estimates, diagnostics = {}, {}
+        for name in names:
+            estimates[name], diagnostics[name] = estimate(samples[name], workers)
+        if scaling.get('policy', 'fixed') == 'per_shard':
+            selected = {name: min(workers, key=lambda worker: (estimates[name][worker], worker))
+                        for name in names}
+            mode = dict(candidate)
+            mode['slots_per_instance'] = 1
+            mode['seconds_per_job'] = {name: estimates[name][selected[name]] for name in names}
+            expanded.append((mode, selected, diagnostics))
+        else:
+            for worker in workers:
+                mode = dict(candidate)
+                mode['slots_per_instance'] = 1
+                mode['seconds_per_job'] = {name: estimates[name][worker] for name in names}
+                expanded.append((mode, worker, diagnostics))
+    return expanded
+
+
 
 def plan(data):
     deadline = number(data['deadline_hours'], 'deadline_hours', strict=True) * 3600
@@ -53,14 +119,20 @@ def plan(data):
     task_count = sum(job['count'] for job in jobs)
     if task_count > 100000:
         raise SearchLimitError('heuristic task limit exceeded (100000); use smaller measured shards')
+    # Reject oversized searches before fitting any worker-scaling models.
+    projected_work = 0
+    for candidate in candidates:
+        maximum = positive_int(candidate['max_instances'], 'max_instances')
+        count = mode_count(candidate)
+        slots = 1 if 'worker_scaling' in candidate else positive_int(candidate['slots_per_instance'], 'slots_per_instance')
+        projected_work += count * (maximum * task_count + slots * maximum * (maximum + 1) // 2)
+        if projected_work > 2000000:
+            raise SearchLimitError('heuristic work limit exceeded (2000000); reduce candidate sizes or shards')
     work_budget = 0
     results = []
-    candidate_ids = set()
-    for candidate in candidates:
+    modes = expand_candidates(candidates, names)
+    for candidate, workers, diagnostics in modes:
         cid = candidate['id']
-        if not isinstance(cid, str) or not cid or cid in candidate_ids:
-            raise ValueError('candidate IDs must be nonempty and unique')
-        candidate_ids.add(cid)
         if candidate.get('market') != 'on_demand':
             raise ValueError(f'{cid}.market must be on_demand for a hard-deadline plan')
         slots = positive_int(candidate['slots_per_instance'], f'{cid}.slots_per_instance')
@@ -93,12 +165,17 @@ def plan(data):
             elapsed = startup + work_seconds + teardown
             billed = math.ceil(max(elapsed, minimum) / quantum) * quantum
             cost = count * billed / 3600 * price + fixed
-            results.append({'candidate': cid, 'instances': count, 'slots_per_instance': slots,
-                            'elapsed_seconds': elapsed, 'billable_seconds_per_instance': billed,
-                            'estimated_cost': cost, 'feasible': elapsed <= deadline})
+            row = {'candidate': cid, 'instances': count, 'slots_per_instance': slots,
+                   'elapsed_seconds': elapsed, 'billable_seconds_per_instance': billed,
+                   'estimated_cost': cost, 'feasible': elapsed <= deadline}
+            if workers is not None:
+                row['workers_by_class' if isinstance(workers, dict) else 'workers'] = workers
+            results.append(row)
     results.sort(key=lambda row: (row['estimated_cost'], row['elapsed_seconds'], row['candidate'], row['instances']))
     feasible = [row for row in results if row['feasible']]
     return {'currency': data.get('currency', 'USD'), 'deadline_seconds': deadline,
+            'scope': 'homogeneous LPT schedules; deterministic supplied or modeled durations and prices',
+            'worker_scaling_diagnostics': {c['id']: d for c, w, d in modes if w is not None},
             'runtime_multiplier': safety, 'recommendation': feasible[0] if feasible else None,
             'comparisons': results}
 

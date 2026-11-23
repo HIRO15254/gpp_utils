@@ -99,9 +99,8 @@ def result_signature(root: Path, summary: dict) -> dict:
         if len(condition_id) != 64 or any(char not in "0123456789abcdef" for char in condition_id):
             raise ValueError(f"invalid condition directory: {path.parent}")
         seed = int(match.group(1))
-        value = normalize_result(json.loads(path.read_text(encoding="utf-8")))
-        rows.append((condition_id, seed, value, path))
-    keys = [(condition_id, seed) for condition_id, seed, _, _ in rows]
+        rows.append((condition_id, seed, path))
+    keys = [(condition_id, seed) for condition_id, seed, _ in rows]
     if len(rows) != expected:
         raise ValueError(f"saved result count {len(rows)} differs from completed {expected}")
     if len(set(keys)) != len(keys):
@@ -109,10 +108,16 @@ def result_signature(root: Path, summary: dict) -> dict:
     incomplete = list(runs.glob("*/seed_*.incomplete.json"))
     if incomplete:
         raise ValueError(f"incomplete result marker remains: {incomplete[0]}")
+    return signature_for_files(root, rows)
+
+
+def signature_for_files(root: Path, rows: list[tuple[str, int, Path]]) -> dict:
+    """Hash runs in canonical order, holding only one decoded result at a time."""
     digest = hashlib.sha256()
     digest.update(len(rows).to_bytes(8, "little"))
     run_hashes = []
-    for condition_id, seed, value, path in sorted(rows):
+    for condition_id, seed, path in sorted(rows):
+        value = normalize_result(json.loads(path.read_text(encoding="utf-8")))
         encoded = canonical_dump(value)
         result_hash = hashlib.sha256(encoded).hexdigest()
         digest.update(condition_id.encode("ascii"))

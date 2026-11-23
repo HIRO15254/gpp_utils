@@ -8,7 +8,7 @@ import json
 import math
 from pathlib import Path
 
-from plan import json_fraction, number, positive_int
+from plan import expand_candidates, json_fraction, mode_count, number, positive_int
 
 
 class SearchLimitError(Exception):
@@ -81,25 +81,28 @@ def optimize(data):
     totals = tuple(positive_int(job['count'], f"{job['name']}.count") for job in jobs)
     if sum(totals) > 200 or len(candidates) > 100:
         raise SearchLimitError('limit exceeded (200 jobs or 100 candidates)')
-    pattern_count = math.prod(count + 1 for count in totals) * len(candidates)
+    modes_count = sum(mode_count(candidate) for candidate in candidates)
+    if modes_count > 100:
+        raise SearchLimitError('limit exceeded (100 candidate modes)')
+    pattern_count = math.prod(count + 1 for count in totals) * modes_count
     if pattern_count > 10000:
         raise SearchLimitError('pattern enumeration limit exceeded (10000)')
+    modes = expand_candidates(candidates, names)
     budget = Budget()
     quotas = data.get('quotas', {})
     if not isinstance(quotas, dict):
         raise ValueError('quotas must be an object')
     quota_names = tuple(sorted(quotas))
     limits = tuple(nonnegative_int(quotas[q], f'quota {q}') for q in quota_names)
-    accepted, rejected, ids = [], [], set()
+    accepted, rejected = [], []
+    physical_ids = {candidate['id']: index for index, candidate in enumerate(candidates)}
     lower_rates = [None] * len(names)
-    for candidate in candidates:
+    for candidate, workers, diagnostics in modes:
         cid = candidate['id']
-        if not isinstance(cid, str) or not cid or cid in ids:
-            raise ValueError('candidate IDs must be nonempty and unique')
-        ids.add(cid)
         market = candidate['market']
         if market == 'spot':
-            rejected.append({'candidate': cid, 'reason': 'Spot interruption makes it unsafe for a hard deadline'})
+            if not any(row['candidate'] == cid for row in rejected):
+                rejected.append({'candidate': cid, 'reason': 'Spot interruption makes it unsafe for a hard deadline'})
             continue
         if market != 'on_demand':
             raise ValueError(f'{cid}.market must be on_demand or spot')
@@ -137,7 +140,7 @@ def optimize(data):
                 continue
             billed = math.ceil(max(elapsed, minimum) / quantum) * quantum
             patterns.append((counts, elapsed, billed, billed * price / 3600, lanes))
-        accepted.append((cid, maximum, quota_use, patterns))
+        accepted.append((cid, physical_ids[cid], maximum, quota_use, patterns, workers, diagnostics))
     fixed = number(data.get('fixed_cost', 0), 'fixed_cost')
 
     @lru_cache(maxsize=None)
@@ -146,10 +149,10 @@ def optimize(data):
         if not any(remaining):
             return (Fraction(0), ())
         best = None
-        for index, (_, maximum, quota_use, patterns) in enumerate(accepted):
-            if used[index] >= maximum or any(u > q for u, q in zip(quota_use, quota_left)):
+        for index, (_, physical, maximum, quota_use, patterns, _, _) in enumerate(accepted):
+            if used[physical] >= maximum or any(u > q for u, q in zip(quota_use, quota_left)):
                 continue
-            next_used = used[:index] + (used[index] + 1,) + used[index + 1:]
+            next_used = used[:physical] + (used[physical] + 1,) + used[physical + 1:]
             next_quota = tuple(q - u for q, u in zip(quota_left, quota_use))
             for counts, elapsed, billed, cost, lanes in patterns:
                 budget.step()
@@ -162,18 +165,24 @@ def optimize(data):
                         best = solution
         return best
 
-    solution = solve(totals, (0,) * len(accepted), limits)
+    solution = solve(totals, (0,) * len(candidates), limits)
     result = {'status': 'optimal' if solution is not None else 'infeasible',
-              'scope': 'exhaustive finite input model; deterministic durations and prices',
+              'scope': 'exhaustive finite input model; deterministic supplied or modeled durations and prices',
               'currency': data.get('currency', 'USD'), 'deadline_seconds': deadline,
+              'worker_scaling_diagnostics': {c['id']: d for c, w, d in modes if w is not None},
               'rejected_candidates': rejected, 'recommendation': None}
     result['lower_bound_cost'] = (fixed + sum(count * rate for count, rate in zip(totals, lower_rates))
                                   if all(rate is not None for rate in lower_rates) else None)
     if solution is not None:
+        instances = []
+        for i, counts, elapsed, billed, cost, lanes in solution[1]:
+            instance = {'candidate': accepted[i][0], 'jobs': dict(zip(names, counts)),
+                        'slots': lanes, 'elapsed_seconds': elapsed, 'billable_seconds': billed, 'cost': cost}
+            if accepted[i][5] is not None:
+                instance['workers_by_class' if isinstance(accepted[i][5], dict) else 'workers'] = accepted[i][5]
+            instances.append(instance)
         result['recommendation'] = {'estimated_cost': solution[0] + fixed, 'fixed_cost': fixed,
-            'instances': [{'candidate': accepted[i][0], 'jobs': dict(zip(names, counts)),
-                           'slots': lanes, 'elapsed_seconds': elapsed, 'billable_seconds': billed, 'cost': cost}
-                          for i, counts, elapsed, billed, cost, lanes in solution[1]]}
+                                    'instances': instances}
     return result
 
 
