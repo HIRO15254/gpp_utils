@@ -1,0 +1,12 @@
+{
+  "currency": "USD",
+  "deadline_hours": 2,
+  "runtime_multiplier": 1,
+  "jobs": [{"name": "short", "count": 4}, {"name": "long", "count": 2}],
+  "candidates": [
+    {"id": "illustrative-cheap", "market": "on_demand", "slots_per_instance": 2, "max_instances": 3, "price_per_hour": 1,
+     "startup_seconds": 0, "seconds_per_job": {"short": 1800, "long": 3600}},
+    {"id": "illustrative-fast", "market": "on_demand", "slots_per_instance": 2, "max_instances": 2, "price_per_hour": 3,
+     "startup_seconds": 0, "seconds_per_job": {"short": 900, "long": 1800}}
+  ]
+}

@@ -154,4 +154,6 @@ python scripts/check.py
 
 この入口はローカルとCIで共通です。固定された`Cargo.lock`を使い、fmt、clippy、通常・docテスト、release exact regression、release build、Rustdocを検証します。
 
+AWS へ割り当てる前に、[期限と費用の計画 Skill](.agents/skills/gpp-aws-plan/SKILL.md) で保存済み run を除いた仕事量、同一出力を確認した機種の実測時間、価格・容量・クォータを比較できます。計画ツールはローカルで動き、AWS リソースを作成しません。
+
 実装方針、サブエージェントの並列分担、GPT-5.6 Luna/Terra/Solの複雑さ別利用方針は [AGENTS.md](AGENTS.md)に記載しています。今後の計算は、同ファイルの[実験のベースライン](AGENTS.md#実験のベースライン)（2026-09-25決定）を基準とします。
