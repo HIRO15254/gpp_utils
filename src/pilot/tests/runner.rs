@@ -163,6 +163,17 @@ fn spec_example_parses_and_expands() {
     ));
 }
 
+/// The sample next to the SPEC stays a valid specification.
+#[test]
+fn sample_specification_is_valid() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("experiments_sa_eo/smoothing_pilot_v1/sample.toml");
+    let spec = PilotSpec::load(&path).unwrap();
+    // 2 graphs × 2 neighborhoods × 1 theta × 6 smoothers × 4 seeds.
+    assert_eq!(spec.jobs().unwrap().len(), 96);
+    assert_eq!(spec.max_steps, 1_000_000);
+}
+
 #[test]
 fn invalid_specifications_are_rejected() {
     let jobs = |text: &str| PilotSpec::parse(text).and_then(|spec| spec.jobs());

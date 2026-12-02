@@ -1,0 +1,60 @@
+# 平滑化パイロット v1 の実行例（仕様は SPEC.md）。
+#
+#   cargo build --release --locked --bin gpp-pilot
+#   target/release/gpp-pilot run --spec experiments_sa_eo/smoothing_pilot_v1/sample.toml \
+#       --out data/smoothing_pilot_v1/sample --threads 4
+#
+# ジョブ = graphs × neighborhoods × thetas × smoothers × run_seeds の直積（この例は 2×2×1×6×4 = 96 ジョブ）。
+# 結果は <out>/results.jsonl に 1 ジョブ 1 行。同じコマンドをもう一度実行すると、済んだジョブを飛ばして続きから再開する。
+# グラフ・初期解・ステップ数・計測点・ベイスン定義はベースライン（AGENTS.md）と同じ。
+# kind = "none" の SA は、同じ温度のベースライン run と乱数・軌跡が一致する。
+
+alpha = 0.05
+max_steps = 1000000
+run_seeds = [0, 1, 2, 3]
+neighborhoods = ["flip", "swap"]
+
+# 対数温度。T = 10^round(theta, 2)（make_baseline_v1.py と同じ式）。
+thetas = [-0.5]
+# thetas の代わりに温度を直接指定してもよい（どちらか一方）。
+# temperatures = [0.31622776601683794]
+
+[[graphs]]
+kind = "geometric"
+node_count = 500
+expected_degree = 5.0
+seed = 0
+
+[[graphs]]
+kind = "random"
+node_count = 500
+expected_degree = 5.0
+seed = 0
+
+# Φ = f（平滑化なし）。
+[[smoothers]]
+kind = "none"
+
+# Flip 球上の Boltzmann 重み付き平均。beta > 0、または "inf"（自分と Flip 近傍の最小値）。
+[[smoothers]]
+kind = "softmin"
+beta = 1.0
+
+[[smoothers]]
+kind = "softmin"
+beta = "inf"
+
+# 隣接行列を (1-lam)*A + lam*kappa2*P2 に置き換えたカット。0 <= lam <= 1。
+[[smoothers]]
+kind = "twohop"
+lam = 0.5
+
+# f + gamma * dist(x, 暫定解)。gamma >= 0。
+[[smoothers]]
+kind = "refpull"
+gamma = 0.02
+
+# 1 - exp(-g * (f - f(暫定解)))。判定温度は g * T。g > 0。
+[[smoothers]]
+kind = "stun"
+g = 0.05
