@@ -9,6 +9,7 @@
 use super::harness::{Incumbent, JobContext, Search, Series, run_measured};
 use super::potential::{Candidate, Plain, Potential, Refpull, Softmin, Stun, Twohop};
 use super::spec::Smoother;
+use super::uniform::{Terms, UniformSearch};
 use crate::error::Result;
 use crate::experiment::config::{Neighborhood, SmoothingSpec, SolverSpec};
 use crate::graph_partition::{Graph, PartitionState};
@@ -231,6 +232,14 @@ pub fn run(context: &JobContext<'_>, temperature: f64, smoother: &Smoother) -> R
                 &mut SaSearch::new(context, temperature, potential)?,
             )
         }
+        Smoother::Uniform { lam0 } => run_measured(
+            context,
+            &mut UniformSearch::new(context, temperature, Terms::All, lam0)?,
+        ),
+        Smoother::Cool { lam0 } => run_measured(
+            context,
+            &mut UniformSearch::new(context, temperature, Terms::Temperature, lam0)?,
+        ),
     }
 }
 
@@ -241,6 +250,10 @@ pub fn check(graph: &Graph, alpha: f64, smoother: &Smoother) -> Result<()> {
     match *smoother {
         Smoother::Softmin { beta } => Softmin::new(graph, beta.0, alpha).map(drop),
         Smoother::Twohop { lam } => Twohop::new(graph, lam).map(drop),
-        Smoother::None | Smoother::Refpull { .. } | Smoother::Stun { .. } => Ok(()),
+        Smoother::None
+        | Smoother::Refpull { .. }
+        | Smoother::Stun { .. }
+        | Smoother::Uniform { .. }
+        | Smoother::Cool { .. } => Ok(()),
     }
 }

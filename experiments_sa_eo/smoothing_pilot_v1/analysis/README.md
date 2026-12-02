@@ -11,3 +11,4 @@
 | `cv_table.py <agg> <eo_base.json>` | final.csv | 交差検証による比較表（Markdown） |
 | `confirm.py <out> <agg> <results.jsonl>...` | `../sa_confirm_geometric*.toml` の results.jsonl | confirm_summary.csv、confirm_geometric、stun_scale |
 | `fine.py <results.jsonl>...` | `../sa_confirm_fine_d*.toml` の results.jsonl | 細かい温度格子での平滑化なしと stun の比較（標準出力） |
+| `cool.py <out> <results.jsonl>...` | `../sa_confirm_fine_d*.toml` と `../sa_cool_d*.toml` の results.jsonl | cool_summary.csv、cool_geometric（平滑化なし・stun・徐冷・全対一様の比較） |

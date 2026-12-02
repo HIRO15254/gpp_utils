@@ -10,6 +10,7 @@ mod runner;
 mod softmin;
 mod stun;
 mod twohop;
+mod uniform;
 
 use super::harness::{Incumbent, JobContext, Search};
 use super::potential::Potential;

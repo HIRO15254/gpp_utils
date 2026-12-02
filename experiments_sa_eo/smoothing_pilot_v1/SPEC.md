@@ -107,6 +107,24 @@ f0 = 暫定解の実評価値 f(x*)
 - 暫定解が更新されたら f0 を差し替え、`Φ_cur = 0` に再計算する。
 - **受入条件**: 素朴計算との一致テスト。g=1e-9 で `none` と同じ受理列になること（同じ select ストリームなので、短い軌跡で分割が一致）。
 
+### 4.5 `uniform { lam0 }`（0 ≤ lam0 ≤ 1。パイロット後の対照実験で追加）
+
+全頂点対にスコアを付け、辺は `w1 = 1 - lam/2`、辺でない対は `w0 = lam/2` とする（lam = 1 で全対 0.5、lam = 0 で元のグラフ）。`lam` は探索中に `lam0` から 0 へ線形に下げる（`i` ステップ完了後の次の手では `lam = lam0 * (1 - i / max_steps)`）。
+
+```
+d = size_a - size_b,  |A||B| = (n^2 - d^2) / 4
+Φ_lam(x) = (w1 - w0) * cut(x) + w0 * |A||B| + alpha * d^2
+         = (1 - lam) * f(x) + lam * (alpha - 1/8) * d^2 + lam * n^2 / 8
+```
+
+- Swap（d が一定）では `Φ_lam = (1 - lam) * f + 定数` で、温度 `T / (1 - lam)` の SA と同じになる。Flip ではさらに不均衡の係数が `(alpha - lam/8) / (1 - lam)` に変わる（lam > 8 * alpha で負）。
+- Φ がステップ数に依存するので、Φ の値を保持せず、手ごとに `ΔΦ = (1 - lam) * Δf + lam * (alpha - 1/8) * Δ(d^2)` を計算して Metropolis 判定（温度 T）に使う。提案と乱数は 3 節と同じ。`phi_cur` には定数項 `lam * n^2 / 8` を除いた値を記録する。
+- **受入条件**: 全対の定義どおりの素朴計算と `ΔΦ` が一致すること。`lam0 = 0` で `none` と計測系列がビット単位で一致すること。
+
+### 4.6 `cool { lam0 }`（0 ≤ lam0 ≤ 1）
+
+`uniform` の温度の成分だけを残す。`Φ_lam = (1 - lam) * f`、すなわち温度を `T / (1 - lam0)` から `T` まで下げる徐冷である（`lam` の予定は 4.5 と同じ）。Swap では `uniform` と同じ計測系列になる。
+
 ## 5. 計測
 
 - 計測点: ベースラインと同じ対数スケジュール（`experiment::measurement::checkpoints` の Logarithmic。0, 1..9, 10..90, …, max_steps）。
@@ -148,6 +166,9 @@ gamma = 0.02
 [[smoothers]]
 kind = "stun"
 g = 0.05
+[[smoothers]]
+kind = "uniform"                    # または "cool"
+lam0 = 0.39
 ```
 
 - ジョブ = graphs × neighborhoods × thetas × smoothers × run_seeds の直積。rayon で並列実行、結果はスレッド数に依存しない。

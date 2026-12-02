@@ -82,6 +82,11 @@ pub enum Smoother {
     Refpull { gamma: f64 },
     /// `1 - exp(-g * (f - f(incumbent)))`.
     Stun { g: f64 },
+    /// Every vertex pair scored `1 - lam / 2` (edge) or `lam / 2` (non-edge),
+    /// `lam` falling linearly from `lam0` to 0 over the run.
+    Uniform { lam0: f64 },
+    /// `(1 - lam) * f` with the same `lam`: cooling from `T / (1 - lam0)`.
+    Cool { lam0: f64 },
 }
 
 impl Smoother {
@@ -105,6 +110,15 @@ impl Smoother {
                     "stun g must be finite and positive"
                 )
             }
+            Smoother::Uniform { lam0 } => {
+                ensure!(
+                    (0.0..=1.0).contains(&lam0),
+                    "uniform lam0 must lie in [0, 1]"
+                )
+            }
+            Smoother::Cool { lam0 } => {
+                ensure!((0.0..=1.0).contains(&lam0), "cool lam0 must lie in [0, 1]")
+            }
         }
         Ok(())
     }
@@ -117,6 +131,8 @@ impl Smoother {
             Smoother::Twohop { lam } => format!("twohop:lam={:016x}", lam.to_bits()),
             Smoother::Refpull { gamma } => format!("refpull:gamma={:016x}", gamma.to_bits()),
             Smoother::Stun { g } => format!("stun:g={:016x}", g.to_bits()),
+            Smoother::Uniform { lam0 } => format!("uniform:lam0={:016x}", lam0.to_bits()),
+            Smoother::Cool { lam0 } => format!("cool:lam0={:016x}", lam0.to_bits()),
         }
     }
 
@@ -125,6 +141,8 @@ impl Smoother {
         match self {
             Smoother::Twohop { lam } => Smoother::Twohop { lam: lam + 0.0 },
             Smoother::Refpull { gamma } => Smoother::Refpull { gamma: gamma + 0.0 },
+            Smoother::Uniform { lam0 } => Smoother::Uniform { lam0: lam0 + 0.0 },
+            Smoother::Cool { lam0 } => Smoother::Cool { lam0: lam0 + 0.0 },
             other => other,
         }
     }

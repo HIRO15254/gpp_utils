@@ -19,6 +19,8 @@
 //! - `potential`: the search objectives Φ of SA (`none`, `softmin`,
 //!   `twohop`, `refpull`, `stun`).
 //! - [`sa`]: the SA loop over any of them.
+//! - `uniform`: the SA loop of the step-dependent objectives (`uniform`,
+//!   `cool`).
 //! - [`runner`]: job keys, the JSONL record, parallel execution and resume.
 //!
 //! A second solver implements [`harness::Search`], adds a variant to
@@ -31,6 +33,7 @@ mod potential;
 pub mod runner;
 pub mod sa;
 pub mod spec;
+mod uniform;
 
 #[cfg(test)]
 mod tests;
