@@ -15,6 +15,8 @@ pub mod export;
 pub mod fitness;
 pub mod graph_partition;
 pub mod optimization;
+#[doc(hidden)]
+pub mod pilot;
 pub mod smoothing;
 pub mod solvers;
 pub mod storage;

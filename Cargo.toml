@@ -23,6 +23,10 @@ tempfile = "3"
 name = "gpp"
 path = "src/bin/gpp/main.rs"
 
+[[bin]]
+name = "gpp-pilot"
+path = "src/bin/gpp_pilot/main.rs"
+
 [profile.release]
 lto = "fat"
 codegen-units = 1
