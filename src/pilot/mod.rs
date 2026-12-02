@@ -19,9 +19,16 @@
 //! - `potential`: the search objectives Φ of SA (`none`, `softmin`,
 //!   `twohop`, `refpull`, `stun`).
 //! - [`sa`]: the SA loop over any of them.
+//! - [`runner`]: job keys, the JSONL record, parallel execution and resume.
+//!
+//! A second solver implements [`harness::Search`], adds a variant to
+//! [`spec::SolverJob`] (its serialized form is the solver part of the record
+//! and its `key_part` the solver part of the job key), expands its jobs in
+//! [`spec::PilotSpec::jobs`] and is dispatched in `runner::run_job`.
 
 pub mod harness;
 mod potential;
+pub mod runner;
 pub mod sa;
 pub mod spec;
 
