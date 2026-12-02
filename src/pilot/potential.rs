@@ -247,14 +247,14 @@ impl Softmin {
         // Four partial sums in a fixed order: the same bits for the same
         // histogram, without one long dependency chain.
         let mut partial = [0.0f64; 4];
-        let mut counts = live.chunks_exact(4);
-        let mut factors = weights.chunks_exact(4);
-        for (count, factor) in counts.by_ref().zip(factors.by_ref()) {
+        let (counts, count_rest) = live.as_chunks::<4>();
+        let (factors, factor_rest) = weights.as_chunks::<4>();
+        for (count, factor) in counts.iter().zip(factors) {
             for i in 0..4 {
                 partial[i] += f64::from(count[i]) * factor[i];
             }
         }
-        for (&count, &factor) in counts.remainder().iter().zip(factors.remainder()) {
+        for (&count, &factor) in count_rest.iter().zip(factor_rest) {
             partial[0] += f64::from(count) * factor;
         }
         Some((lo, (partial[0] + partial[1]) + (partial[2] + partial[3])))
