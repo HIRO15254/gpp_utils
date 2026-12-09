@@ -1,12 +1,14 @@
-"""定温SA・徐冷・平滑化A〜D・EO を、パラメータ応答とステップ数の2つの見方で比べる図と表を作る。
+"""定温SA・平滑化A〜D・EO を、パラメータ応答とステップ数の2つの見方で比べる図と表を作る。
 
 使い方:
-    python3 compare.py <本計算の agg> <徐冷の agg> <eo_base.json> <EO の export> <out> [<n>=<徐冷の agg> ...]
+    python3 compare.py <本計算の agg> <eo_base.json> <EO の export> <out> [--cool <徐冷の agg> [<n>=<徐冷の agg> ...]]
 
 - 本計算の agg: ../sa_flip_n500.toml の結果を ../aggregate.py にかけたもの（final.csv, trace_mean.csv）
-- 徐冷の agg: ../sa_cool_n500.toml の結果を同じく集計したもの
-- <n>=<agg>: ../sa_cool_n500.toml の max_steps を n に書き換えて計算した徐冷（打ち切り n に合わせたスケジュール）
-出力: response_cool, response_A〜D, process_best, anytime（.png / .pdf）、compare_summary.csv、cv_cool.md
+- --cool を付けると、徐冷も比較に加える（付けなければ徐冷は図にも表にも出ない）
+  - 徐冷の agg: ../sa_cool_n500.toml の結果を同じく集計したもの
+  - <n>=<agg>: ../sa_cool_n500.toml の max_steps を n に書き換えて計算した徐冷（打ち切り n に合わせたスケジュール）
+出力: response_A〜D, process_best, anytime（.png / .pdf）、compare_summary.csv。
+      --cool のときは response_cool と cv_cool.md も出力する。
 A = softmin、B = twohop、C = refpull、D = stun、徐冷 = cool。"""
 import csv
 import json
@@ -18,8 +20,14 @@ from collections import defaultdict
 import gpp_style as gs
 from matplotlib.lines import Line2D
 
-AGG, COOL, EOJ, EXP, OUT = sys.argv[1:6]
-BUDGET = dict((int(a.split('=')[0]), a.split('=')[1]) for a in sys.argv[6:])
+ARGS = sys.argv[1:]
+COOL, BUDGET = None, {}
+if '--cool' in ARGS:
+    i = ARGS.index('--cool')
+    COOL = ARGS[i + 1]
+    BUDGET = dict((int(a.split('=')[0]), a.split('=')[1]) for a in ARGS[i + 2:])
+    ARGS = ARGS[:i]
+AGG, EOJ, EXP, OUT = ARGS
 KINDS = ['random', 'geometric']
 KIND_JA = {'random': 'ランダムグラフ', 'geometric': '幾何的グラフ'}
 DS = [5, 10, 20]
@@ -56,8 +64,9 @@ def load(agg):
 
 
 final, trace = load(AGG)
-cf, ct = load(COOL)
-final.update(cf); trace.update(ct)
+if COOL:
+    cf, ct = load(COOL)
+    final.update(cf); trace.update(ct)
 levels = defaultdict(list)
 for (_, _, fam, p) in final:
     if p not in levels[fam]:
@@ -112,7 +121,7 @@ def response_fig(fam, out_name):
         r0 = resp(kind, d, 'none', None)
         ax.plot([r[0] for r in r0], [r[1] for r in r0], color=gs.BLACK, lw=1.8, label=name('none'))
         ys += [r[1] for r in r0]
-        if fam != 'cool':
+        if COOL and fam != 'cool':
             r = resp(kind, d, 'cool', COOL_REP)
             ax.plot([x[0] for x in r], [x[1] for x in r], color=FCOL['cool'], lw=1.5, label=name('cool', COOL_REP))
             ys += [x[1] for x in r]
@@ -132,12 +141,13 @@ def response_fig(fam, out_name):
     gs.save(fig, OUT, out_name)
 
 
-response_fig('cool', 'response_cool')
+if COOL:
+    response_fig('cool', 'response_cool')
 for fam, letter in FAM.items():
     response_fig(fam, f'response_{letter}')
 
 # ---- 最適なパラメータでの推移 ---------------------------------------------------------------------------
-ORDER = ['none', 'cool', 'softmin', 'twohop', 'refpull', 'stun']
+ORDER = ['none'] + (['cool'] if COOL else []) + ['softmin', 'twohop', 'refpull', 'stun']
 fig, axes, cells = panels()
 chosen = {}
 for ax, kind, d in cells:
@@ -184,10 +194,11 @@ for n, agg in sorted(BUDGET.items()):
         m, t = min((st.mean(v.values()), t) for t, v in th.items())
         if n not in budget[(kind, d)] or m < budget[(kind, d)][n][0]:
             budget[(kind, d)][n] = (m, p, t)
-for kind in KINDS:
-    for d in DS:
-        (t, m, se), p = best_level(kind, d, 'cool')
-        budget[(kind, d)][1000000] = (m, p, t)
+if COOL:
+    for kind in KINDS:
+        for d in DS:
+            (t, m, se), p = best_level(kind, d, 'cool')
+            budget[(kind, d)][1000000] = (m, p, t)
 SER = [('none', None, gs.BLACK, 1.8), ('twohop', 0.25, gs.COOL[2], 1.1), ('twohop', 0.5, gs.COOL[0], 1.1), ('twohop', 1.0, gs.COOL[1], 1.1)]
 fig, axes, cells = panels()
 for ax, kind, d in cells:
@@ -195,9 +206,10 @@ for ax, kind, d in cells:
         e = env[(kind, d, fam, p)]
         xs = [s for s in sorted(e) if s > 0]
         ax.plot(xs, [e[s] for s in xs], color=col, lw=lw, label=name(fam, p))
-    b = budget[(kind, d)]
-    ax.plot(sorted(b), [b[n][0] for n in sorted(b)], color=FCOL['cool'], lw=1.2, marker='o', ms=3.5,
-            label='徐冷（n で終わる予定、最適な λ₀）')
+    if COOL:
+        b = budget[(kind, d)]
+        ax.plot(sorted(b), [b[n][0] for n in sorted(b)], color=FCOL['cool'], lw=1.2, marker='o', ms=3.5,
+                label='徐冷（n で終わる予定、最適な λ₀）')
     e = eo_env[(kind, d)]
     xs = [s for s in sorted(e) if s > 0]
     ax.plot(xs, [e[s] for s in xs], color=gs.COLOR['eo'], ls=DASH, lw=1.3)
@@ -209,7 +221,7 @@ for ax, kind, d in cells:
     gs.label_nd(ax, N, d, KIND_JA[kind])
 gs.grid_labels(axes, gs.XL_STEP, gs.YL['best'])
 h, _ = axes[0][0].get_legend_handles_labels()
-gs.grid_legend(fig, h + [H_EO], ncol=3, y=1.02)
+gs.grid_legend(fig, h + [H_EO], ncol=3 if COOL else 5, y=1.02 if COOL else 0.99)
 gs.save(fig, OUT, 'anytime')
 
 # ---- 表 ------------------------------------------------------------------------------------------
@@ -230,17 +242,19 @@ with open(f'{OUT}/compare_summary.csv', 'w', newline='', encoding='utf-8') as f:
     for (kind, d), b in sorted(budget.items()):
         for n in sorted(b):
             w.writerow([kind, d, f'徐冷 n={n}', b[n][1], b[n][2], round(b[n][0], 3), '', '', ''])
-base = {g: cv(final[g + ('none', None)]) for g in G}
-with open(f'{OUT}/cv_cool.md', 'w', encoding='utf-8') as f:
-    for p in levels['cool']:
-        cellsv = []
-        for g in G:
-            m, se = cv(final[g + ('cool', p)]); b, bse = base[g]
-            z = (m - b) / math.hypot(se, bse)
-            c = f'{100 * (m - b) / b:+.1f}% ({z:+.1f})'
-            cellsv.append(f'**{c}**' if abs(z) >= 2 else c)
-        f.write(f'| 徐冷 λ₀={p:g} | ' + ' | '.join(cellsv) + ' |\n')
+if COOL:
+    base = {g: cv(final[g + ('none', None)]) for g in G}
+    with open(f'{OUT}/cv_cool.md', 'w', encoding='utf-8') as f:
+        for p in levels['cool']:
+            cellsv = []
+            for g in G:
+                m, se = cv(final[g + ('cool', p)]); b, bse = base[g]
+                z = (m - b) / math.hypot(se, bse)
+                c = f'{100 * (m - b) / b:+.1f}% ({z:+.1f})'
+                cellsv.append(f'**{c}**' if abs(z) >= 2 else c)
+            f.write(f'| 徐冷 λ₀={p:g} | ' + ' | '.join(cellsv) + ' |\n')
 for kind, d in G:
     print(kind, d, ' '.join(f'{name(fam)}[{chosen[(kind, d, fam)][0]}@{chosen[(kind, d, fam)][1]:+.1f}]={chosen[(kind, d, fam)][2]:.2f}' for fam in ORDER),
           'EO=%.2f' % eo_best[(kind, d)][1])
-    print('   budget', ' '.join(f'{n}:{v[0]:.1f}(λ0={v[1]},Θ={v[2]:+.1f})' for n, v in sorted(budget[(kind, d)].items())))
+    if COOL:
+        print('   budget', ' '.join(f'{n}:{v[0]:.1f}(λ0={v[1]},Θ={v[2]:+.1f})' for n, v in sorted(budget[(kind, d)].items())))
