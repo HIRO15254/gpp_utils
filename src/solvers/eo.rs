@@ -1308,9 +1308,9 @@ impl PartialEq for Rankings {
             let mut mask = group.nonempty;
             while mask != 0 {
                 let b = mask.trailing_zeros() as usize;
-                for side in 0..2 {
+                for (side, &count) in group.counts[b].iter().enumerate() {
                     let cell = 2 * (GROUP * g + b) + side;
-                    if group.counts[b][side] > 0
+                    if count > 0
                         && self.pool.bitset(self.slot(cell)) != other.pool.bitset(other.slot(cell))
                     {
                         return false;
