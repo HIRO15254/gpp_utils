@@ -1,0 +1,18 @@
+s1_none（本実験、Graviton）と既存 scale1e8_v1 の定温SA（平滑化なし、10^8）の一致確認
+root = E:\gpp_v1
+f の許容差 1e-6（表示丸め）、basin は完全一致で判定
+
+random flip Θ=0.05: 完全一致
+  条件ID 8a0245a82c694c3565382642fc9dda4d1ecdc8f6877874a25cb4a064f59d8974
+  最終 basin_best・basin_cur 一致 32/32 シード、全74計測点で一致 32/32 シード（計測点 2368/2368）、最終 f_best・f_cur 一致 32/32 シード
+random swap Θ=0.05: 完全一致
+  条件ID ad93e917c55d2f3c45bb9f40d175dfbf6a1c0549b746ced35172a734f8ce909e
+  最終 basin_best・basin_cur 一致 32/32 シード、全74計測点で一致 32/32 シード（計測点 2368/2368）、最終 f_best・f_cur 一致 32/32 シード
+geometric flip Θ=1.1: 完全一致
+  条件ID 19aa792fb2ec4be5e90e1d45a59e726367e0350e32d13a65ec1fe4e7ff5b2c13
+  最終 basin_best・basin_cur 一致 32/32 シード、全74計測点で一致 32/32 シード（計測点 2368/2368）、最終 f_best・f_cur 一致 32/32 シード
+geometric swap Θ=1.1: 完全一致
+  条件ID e207ebc0fcccf1cb6d7ec470f929100131a9bda3ce4d08c2865effb0f93a58fd
+  最終 basin_best・basin_cur 一致 32/32 シード、全74計測点で一致 32/32 シード（計測点 2368/2368）、最終 f_best・f_cur 一致 32/32 シード
+
+結論: 4条件・128実行すべて完全一致
