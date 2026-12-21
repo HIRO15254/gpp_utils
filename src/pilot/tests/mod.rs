@@ -9,6 +9,7 @@ mod refpull;
 mod runner;
 mod softmin;
 mod stun;
+mod tcycle;
 mod twohop;
 mod uniform;
 

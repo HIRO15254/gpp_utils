@@ -87,6 +87,11 @@ pub enum Smoother {
     Uniform { lam0: f64 },
     /// `(1 - lam) * f` with the same `lam`: cooling from `T / (1 - lam0)`.
     Cool { lam0: f64 },
+    /// Thermal cycling (Flip only): from the best quenched minimum, `len`
+    /// Metropolis steps at the job's temperature (falling linearly to 0 when
+    /// `decay`), then a zero-temperature quench; keep the new minimum unless
+    /// it is worse. Not a potential: a search of its own (`tcycle.rs`).
+    Tcycle { len: u64, decay: bool },
 }
 
 impl Smoother {
@@ -119,6 +124,7 @@ impl Smoother {
             Smoother::Cool { lam0 } => {
                 ensure!((0.0..=1.0).contains(&lam0), "cool lam0 must lie in [0, 1]")
             }
+            Smoother::Tcycle { len, .. } => ensure!(len > 0, "tcycle len must be positive"),
         }
         Ok(())
     }
@@ -133,6 +139,7 @@ impl Smoother {
             Smoother::Stun { g } => format!("stun:g={:016x}", g.to_bits()),
             Smoother::Uniform { lam0 } => format!("uniform:lam0={:016x}", lam0.to_bits()),
             Smoother::Cool { lam0 } => format!("cool:lam0={:016x}", lam0.to_bits()),
+            Smoother::Tcycle { len, decay } => format!("tcycle:len={len}:decay={decay}"),
         }
     }
 
