@@ -88,8 +88,19 @@ def upload_src(s3, bucket):
 
 
 def start(bucket, max_price_per_vcpu):
-    rows = prices()
-    per_vcpu, price, region, az, itype = rows[0]
+    """安い順に試し、空きがない（InsufficientInstanceCapacity）組は飛ばす。"""
+    for row in prices()[:8]:
+        try:
+            return start_one(bucket, max_price_per_vcpu, row)
+        except Exception as e:  # noqa: BLE001
+            if "InsufficientInstanceCapacity" not in str(e):
+                raise
+            print("no capacity:", row[3], row[4])
+    sys.exit("no capacity in the 8 cheapest choices")
+
+
+def start_one(bucket, max_price_per_vcpu, row):
+    per_vcpu, price, region, az, itype = row
     print(f"cheapest: {itype} {az} ${price:.4f}/h (${per_vcpu:.5f}/vCPU-h)")
     if per_vcpu > max_price_per_vcpu:
         sys.exit("spot price above limit; not starting")
