@@ -9,6 +9,7 @@
 use super::harness::{Incumbent, JobContext, Search, Series, run_measured};
 use super::potential::{Candidate, Plain, Potential, Refpull, Softmin, Stun, Twohop};
 use super::spec::Smoother;
+use super::tcycle::TcycleSearch;
 use super::uniform::{Terms, UniformSearch};
 use crate::error::Result;
 use crate::experiment::config::{Neighborhood, SmoothingSpec, SolverSpec};
@@ -240,6 +241,14 @@ pub fn run(context: &JobContext<'_>, temperature: f64, smoother: &Smoother) -> R
             context,
             &mut UniformSearch::new(context, temperature, Terms::Temperature, lam0)?,
         ),
+        Smoother::Geocool { ratio, stages } => run_measured(
+            context,
+            &mut UniformSearch::geometric(context, temperature, ratio, stages)?,
+        ),
+        Smoother::Tcycle { len, decay } => run_measured(
+            context,
+            &mut TcycleSearch::new(context, temperature, len, decay)?,
+        ),
     }
 }
 
@@ -254,6 +263,8 @@ pub fn check(graph: &Graph, alpha: f64, smoother: &Smoother) -> Result<()> {
         | Smoother::Refpull { .. }
         | Smoother::Stun { .. }
         | Smoother::Uniform { .. }
-        | Smoother::Cool { .. } => Ok(()),
+        | Smoother::Cool { .. }
+        | Smoother::Geocool { .. }
+        | Smoother::Tcycle { .. } => Ok(()),
     }
 }

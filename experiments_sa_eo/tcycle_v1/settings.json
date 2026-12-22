@@ -1,0 +1,4 @@
+{
+  "cool": {"smoother": {"kind": "cool", "lam0": 0.6}, "offs": [-0.3, -0.2, -0.1]},
+  "tcycle": {"smoother": {"kind": "tcycle", "len": 1000000, "decay": true}, "offs": [0.1, 0.2, 0.3]}
+}

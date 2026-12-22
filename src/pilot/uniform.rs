@@ -16,6 +16,12 @@
 //! `cool` keeps only the first term, `Φ_lam = (1 - lam) * f`: plain cooling
 //! from `T / (1 - lam0)` to `T` in either neighborhood.
 //!
+//! `geocool { ratio, stages }` is the same cut-scale term on a geometric,
+//! stepwise schedule: the run is cut into `K = stages` equal stages and
+//! stage `k` runs at `T_k = T * ratio^(1 - k / (K - 1))`, from `ratio * T`
+//! down to the job's temperature `T` in the last stage. It is written as
+//! `1 - lam_k = T / T_k`, so `ratio = 1` reproduces `none` bit for bit.
+//!
 //! The objective changes with the step count, so the loop compares scaled
 //! differences instead of stored Φ values. Proposals, the Metropolis rule and
 //! the select stream are those of [`super::sa`]; `lam0 = 0` reproduces `none`
@@ -57,6 +63,23 @@ pub(crate) fn scaled_delta(
     }
 }
 
+/// How `lam` falls over the run.
+#[derive(Clone, Debug, PartialEq)]
+enum Schedule {
+    /// From `lam0` linearly to 0 (`uniform`, `cool`).
+    Linear { lam0: f64 },
+    /// One `lam` per stage of equal length (`geocool`).
+    Stages { lams: Vec<f64> },
+}
+
+/// `lam_k = 1 - ratio^-(1 - k / (K - 1))` of the geometric schedule.
+pub(crate) fn geometric_lams(ratio: f64, stages: u64) -> Vec<f64> {
+    let last = (stages - 1) as f64;
+    (0..stages)
+        .map(|k| 1.0 - ratio.powf(-(1.0 - k as f64 / last)))
+        .collect()
+}
+
 /// One SA search under the time-dependent uniform smoothing.
 pub(crate) struct UniformSearch<'a> {
     graph: &'a Graph,
@@ -64,7 +87,7 @@ pub(crate) struct UniformSearch<'a> {
     alpha: f64,
     temperature: f64,
     terms: Terms,
-    lam0: f64,
+    schedule: Schedule,
     max_steps: u64,
     state: PartitionState,
     select_rng: Mt19937GenRand64,
@@ -88,6 +111,41 @@ impl<'a> UniformSearch<'a> {
             "temperature must be finite and non-negative"
         );
         ensure!((0.0..=1.0).contains(&lam0), "lam0 must lie in [0, 1]");
+        Self::with_schedule(context, temperature, terms, Schedule::Linear { lam0 })
+    }
+
+    /// Geometric stepwise cooling from `ratio * T` to `T` in `stages` stages.
+    pub(crate) fn geometric(
+        context: &JobContext<'a>,
+        temperature: f64,
+        ratio: f64,
+        stages: u64,
+    ) -> Result<Self> {
+        context.validate()?;
+        ensure!(
+            ratio.is_finite() && ratio >= 1.0,
+            "geocool ratio must be finite and at least 1"
+        );
+        ensure!(stages >= 2, "geocool stages must be at least 2");
+        let lams = geometric_lams(ratio, stages);
+        Self::with_schedule(
+            context,
+            temperature,
+            Terms::Temperature,
+            Schedule::Stages { lams },
+        )
+    }
+
+    fn with_schedule(
+        context: &JobContext<'a>,
+        temperature: f64,
+        terms: Terms,
+        schedule: Schedule,
+    ) -> Result<Self> {
+        ensure!(
+            temperature.is_finite() && temperature >= 0.0,
+            "temperature must be finite and non-negative"
+        );
         let state = context.initial_state()?;
         let solver = serde_json::to_vec(&SolverSpec::Sa {
             temperature,
@@ -102,7 +160,7 @@ impl<'a> UniformSearch<'a> {
             alpha: context.alpha,
             temperature,
             terms,
-            lam0,
+            schedule,
             max_steps: context.max_steps,
             state,
             select_rng,
@@ -116,7 +174,16 @@ impl<'a> UniformSearch<'a> {
     /// `lam` of the step that follows `completed` steps.
     #[inline(always)]
     pub(crate) fn lam(&self) -> f64 {
-        self.lam0 * (1.0 - self.completed as f64 / self.max_steps as f64)
+        match &self.schedule {
+            Schedule::Linear { lam0 } => {
+                lam0 * (1.0 - self.completed as f64 / self.max_steps as f64)
+            }
+            Schedule::Stages { lams } => {
+                let k = (u128::from(self.completed) * lams.len() as u128
+                    / u128::from(self.max_steps.max(1))) as usize;
+                lams[k.min(lams.len() - 1)]
+            }
+        }
     }
 
     #[inline(always)]
