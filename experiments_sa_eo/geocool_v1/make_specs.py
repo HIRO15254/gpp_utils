@@ -1,11 +1,12 @@
 """幾何冷却 v1 の仕様を作り、作った仕様名を空白区切りで出力する。
 
-    python make_specs.py <結果の親> pre|main|long
+    python make_specs.py <結果の親> pre|main|hi|long
 
 pre : N=2000、D=10・20・40 のグラフシード0。ratio {2.5, 5, 10, 30} × 最終温度 Θ*+{-0.3, -0.2, -0.1, 0}、
       10^8 ステップ、実行シード 0〜31。Θ* は tcycle_v1 の予備走査と同じ値。
 main: tcycle_v1 の本計算と同じグラフ（6条件×8本と N=2000・D=5 の8本）、Θ* も同じ（実験3の値と sparse_meta.json）。
       settings.json の ratio と最終温度のずれ offs、10^8 ステップ、実行シード 100〜163。
+hi  : 本計算で上端（Θ*−0.2）が多く選ばれたため、同じグラフ・シードで Θ*+hi_offs（−0.1）を足す（main_geocoolhi_*）。
 long: N=2000、D=10・20 の各8本、10^9 ステップ、実行シード 100〜107、settings.json の long_offs の2点。
 段数は 100 段（各段 max_steps/100 ステップ）。
 """
@@ -46,9 +47,10 @@ def main(root, what):
         s = json.loads((HERE / "settings.json").read_text(encoding="utf-8"))
         sm = {"kind": "geocool", "ratio": s["ratio"], "stages": STAGES}
         ts = thetas_star()
-        if what == "main":
+        if what in ("main", "hi"):
+            offs, tag = (s["offs"], "geocool") if what == "main" else (s["hi_offs"], "geocoolhi")
             for (n, d, g), t in sorted(ts.items(), key=lambda kv: (kv[0][1] != 5, kv[0])):
-                put(f"main_geocool_n{n}_d{d}_g{g}", P8, list(range(100, 164)), [round(t + o, 2) for o in s["offs"]], [(n, d, g)], sm)
+                put(f"main_{tag}_n{n}_d{d}_g{g}", P8, list(range(100, 164)), [round(t + o, 2) for o in offs], [(n, d, g)], sm)
         else:
             for d in (10, 20):
                 for g in range(8):
