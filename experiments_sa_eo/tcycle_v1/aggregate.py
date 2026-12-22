@@ -36,6 +36,9 @@ if __name__ == "__main__":
     for r in csv.DictReader(gzip.open(HERE.parent / "smoothing_neighbor_v1/agg/final.csv.gz", "rt", encoding="utf-8")):
         if r["phase"] in ("main", "eo") and r["method"] in ("none", "stun", "eo"):
             rows.append(("exp3", int(r["n"]), int(r["d"]), int(r["graph_seed"]), 10**8, r["method"], "s=0.07" if r["method"] == "stun" else "", float(r["x"]), int(r["seed"]), float(r["basin_best"]), float(r["elapsed_ms"])))
+    for r in csv.DictReader(gzip.open(HERE.parent / "smoothing_neighbor_v1/agg/trace_mean.csv.gz", "rt", encoding="utf-8")):
+        if r["phase"] in ("main", "eo") and r["method"] in ("none", "stun", "eo"):
+            tr.append(("exp3", int(r["n"]), int(r["d"]), int(r["graph_seed"]), 10**8, r["method"], "", float(r["x"]), int(r["step"]), float(r["basin_best_mean"]), int(r["count"])))
     write("final.csv.gz", COLS, rows)
     write("trace_mean.csv.gz", COLS[:8] + ["step", "basin_best_mean", "count"], [t for t in tr if t[0] != "pre"])
     print("runs", len(rows))

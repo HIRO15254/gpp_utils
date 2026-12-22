@@ -38,7 +38,7 @@ def compare(p, base, meths):
 if __name__ == "__main__":
     f = pd.read_csv(A / "final.csv.gz")
     f["floor"] = f.groupby(KEY).basin_best.transform("min"); f["hit"] = f.basin_best <= f.floor + 1e-6
-    m = f[f.phase.isin(["main", "exp3"])]
+    m = f[f.phase.isin(["main", "exp3", "sparse"])]
     p = per_graph(m); p.to_csv(A / "per_graph.csv", index=False, lineterminator="\n", float_format="%.6g")
     r = pd.concat([compare(p, b, ["none", "stun", "eo", "cool", "tcycle"]) for b in ("none", "stun", "eo", "cool")])
     r.to_csv(A / "judge.csv", index=False, lineterminator="\n", float_format="%.6g")
@@ -51,3 +51,16 @@ if __name__ == "__main__":
     q["rank"] = q.groupby(KEY + ["method"]).x.rank()
     b = q.loc[q.groupby(KEY + ["method"]).basin_best.idxmin()]
     print(b.groupby(["n", "d", "method", "rank"]).size().unstack(fill_value=0).to_string())
+
+    # 10^9（グラフ8本×実行シード8）。温度はグラフごとに平均が最小のもの（全手法で同じ扱い）。EO は実験3の 10^8
+    L = f[f.phase == "long"]
+    if len(L):
+        g = L.groupby(KEY + ["method", "x"]).agg(mean=("basin_best", "mean"), hit=("hit", "mean"), sec=("elapsed_ms", lambda s: s.mean() / 1000), k=("seed", "size")).reset_index()
+        g = g.loc[g.groupby(KEY + ["method"])["mean"].idxmin()]
+        e = p[(p.method == "eo") & p.d.isin([10, 20]) & (p.n == 2000)].assign(method="eo_1e8")
+        s8 = p[p.method.isin(["none", "cool", "tcycle"]) & p.d.isin([10, 20]) & (p.n == 2000)].assign(method=lambda x: x.method + "_1e8")
+        lg = pd.concat([g[KEY + ["method", "mean", "hit", "sec"]].assign(method=lambda x: x.method + "_1e9"), e[KEY + ["method", "mean", "hit", "sec"]], s8[KEY + ["method", "mean", "hit", "sec"]]])
+        lg.to_csv(A / "per_graph_long.csv", index=False, lineterminator="\n", float_format="%.6g")
+        lr = pd.concat([compare(lg, "eo_1e8", sorted(lg.method.unique())), compare(lg, "none_1e9", sorted(lg.method.unique()))])
+        lr.to_csv(A / "judge_long.csv", index=False, lineterminator="\n", float_format="%.6g")
+        print(lg.groupby(["d", "method"])[["mean", "hit", "sec"]].mean().round(2).to_string()); print(lr.drop(columns=["n"]).round(3).to_string(index=False))
