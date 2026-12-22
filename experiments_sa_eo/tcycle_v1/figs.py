@@ -6,7 +6,7 @@ H = Path(__file__).resolve().parent
 sys.path.insert(0, str(H.parent / "smoothing_main_v1" / "analysis"))
 import gpp_style as gs
 OUT, A = H / "figs", H / "agg"
-CONDS = [(2000, 10), (2000, 20), (2000, 40), (1000, 40), (4000, 40), (4000, 80)]
+CONDS = [(2000, 5), (2000, 10), (2000, 20), (2000, 40), (1000, 40), (4000, 40), (4000, 80)]
 M = {"stun": ("平滑化D", "#8e1230"), "cool": ("徐冷", "#d9661a"), "tcycle": ("サーマルサイクリング", "#118c8c"), "eo": ("EO", gs.COLOR["eo"])}
 j = pd.read_csv(A / "judge.csv"); p = pd.read_csv(A / "per_graph.csv")
 
@@ -16,7 +16,7 @@ def xt(a, conds):
 
 
 # 図1: 定温SA からの差（グラフごとの点・平均・95%CI）
-fig, a = gs.single((7.6, 3.8))
+fig, a = gs.single((7.6, 3.8)); seen = set()
 for k, (m, (name, col)) in enumerate(M.items()):
     dx = (k - 1.5) * 0.19
     for i, (n, d) in enumerate(CONDS):
@@ -26,15 +26,15 @@ for k, (m, (name, col)) in enumerate(M.items()):
         b = p[(p.method == "none") & (p.n == n) & (p.d == d)].set_index("graph_seed")["mean"]
         s = p[(p.method == m) & (p.n == n) & (p.d == d)].set_index("graph_seed")["mean"]
         a.scatter(np.full(len(s), i + dx), (s / b - 1) * 100, s=9, color=col, alpha=.35, lw=0)
-        a.errorbar(i + dx, r.rel, [[r.rel - r.lo], [r.hi - r.rel]], fmt="o", ms=4.5, color=col, capsize=2.5, lw=1.4, label=name if i == 0 else None, zorder=3)
+        a.errorbar(i + dx, r.rel, [[r.rel - r.lo], [r.hi - r.rel]], fmt="o", ms=4.5, color=col, capsize=2.5, lw=1.4, label=name if name not in seen else None, zorder=3); seen.add(name)
 a.axhline(0, color=gs.BLACK, lw=1); xt(a, CONDS); a.set_ylabel("定温SA からの差 [%]（負が改善）"); a.legend(loc="lower right", ncol=2)
 gs.save(fig, OUT, "effect_vs_sa")
 
 # 図2: 推移（条件ごと、グラフ8本の平均。温度は条件全体で最終値が最小のずれ／τ）
-t = pd.read_csv(A / "trace_mean.csv.gz"); t = t[t.phase.isin(["main", "exp3"])]
+t = pd.read_csv(A / "trace_mean.csv.gz"); t = t[t.phase.isin(["main", "exp3"])]; PC = CONDS[1:]
 fin = t[t.step == t.groupby(["n", "d", "method"]).step.transform("max")]
 fig, ax = gs.grid(2, 3, panel=(3.3, 2.7))
-for a, (n, d) in zip(ax.flat, CONDS):
+for a, (n, d) in zip(ax.flat, PC):
     u = t[(t.n == n) & (t.d == d)]
     for m, (name, col) in [("none", ("定温SA", gs.BLACK))] + list(M.items()):
         v = u[u.method == m]
