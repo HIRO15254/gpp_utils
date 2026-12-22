@@ -20,14 +20,19 @@ def spec(note, steps, seeds, thetas, graphs, smoother):
     return "\n".join(lines + ["[[smoothers]]"] + [f"{k} = {json.dumps(v)}" for k, v in smoother.items()]) + "\n"
 
 
+def write(path, text):
+    """UTF-8・LF で書く（インスタンスの Python 3.9 でも動くように open を使う）。"""
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def main():
     out = Path(sys.argv[1])
     for name, s in SETTINGS.items():
         for key, m in json.loads(META.read_text(encoding="utf-8")).items():
             n, d, g = (int(x[1:]) for x in key.split("_"))
             th = [round(m["theta_star"] + o, 2) for o in s["offs"]]
-            (out / f"main_{name}_{key}.toml").write_text(spec(f"tcycle v1 main {name}", 100_000_000, list(range(100, 164)), th, [(n, d, g)], s["smoother"]),
-                                                         encoding="utf-8", newline="\n")
+            write(out / f"main_{name}_{key}.toml", spec(f"tcycle v1 main {name}", 100_000_000, list(range(100, 164)), th, [(n, d, g)], s["smoother"]))
 
 
 if __name__ == "__main__":

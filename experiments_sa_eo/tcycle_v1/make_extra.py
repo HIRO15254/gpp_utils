@@ -7,7 +7,7 @@ scan5 : N=2000 D=5 のグラフ8本、10^8、定温SA を7温度×実行シー�
 sparse: D=5 の本計算。実験3と同じ形（Θ*基準、実行シード 100〜163）
 """
 import json, statistics as st, sys
-from make_main import META, SETTINGS, spec
+from make_main import META, SETTINGS, spec, write
 from pathlib import Path
 
 root, what = Path(sys.argv[1]), sys.argv[2]
@@ -17,7 +17,7 @@ names = []
 
 
 def put(name, *a):
-    (S / f"{name}.toml").write_text(spec(name, *a), encoding="utf-8", newline="\n"); names.append(name)
+    write(S / f"{name}.toml", spec(name, *a)); names.append(name)
 
 
 if what == "long":
