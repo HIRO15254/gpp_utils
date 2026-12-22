@@ -20,7 +20,7 @@
 //!   `twohop`, `refpull`, `stun`).
 //! - [`sa`]: the SA loop over any of them.
 //! - `uniform`: the SA loop of the step-dependent objectives (`uniform`,
-//!   `cool`).
+//!   `cool`, `geocool`).
 //! - `tcycle`: thermal cycling, a search of its own selected as a smoother.
 //! - [`runner`]: job keys, the JSONL record, parallel execution and resume.
 //!

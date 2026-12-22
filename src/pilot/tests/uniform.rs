@@ -4,7 +4,7 @@ use super::super::harness::{Search, run_measured};
 use super::super::potential::Plain;
 use super::super::sa::SaSearch;
 use super::super::spec::{PilotSpec, Smoother};
-use super::super::uniform::{Terms, UniformSearch, scaled_delta};
+use super::super::uniform::{Terms, UniformSearch, geometric_lams, scaled_delta};
 use super::{
     ALPHA, context, generated, naive_balance, neighborhoods, random_partition, small_graphs,
 };
@@ -187,4 +187,96 @@ lam0 = 0.39
         ]
     );
     assert_eq!(spec.jobs().unwrap().len(), 2);
+}
+
+#[test]
+fn geocool_ratio_one_reproduces_none() {
+    let graph = generated(GraphKind::Geometric, 60, 8.0, 5);
+    for temperature in [0.0, 0.31622776601683794, 3.0] {
+        for seed in [0u64, 1] {
+            let context = context(&graph, Neighborhood::Flip, seed, 5000);
+            let mut plain = SaSearch::new(&context, temperature, Plain).unwrap();
+            let expected = run_measured(&context, &mut plain).unwrap();
+            let mut search = UniformSearch::geometric(&context, temperature, 1.0, 100).unwrap();
+            let series = run_measured(&context, &mut search).unwrap();
+            assert_eq!(series, expected, "T {temperature}");
+            assert_eq!(
+                search.incumbent().partition(),
+                plain.incumbent().partition()
+            );
+        }
+    }
+}
+
+#[test]
+fn geocool_is_deterministic_and_cools() {
+    let graph = generated(GraphKind::Geometric, 60, 8.0, 5);
+    let context = context(&graph, Neighborhood::Flip, 2, 20_000);
+    let run = || {
+        let mut s = UniformSearch::geometric(&context, 1.5, 10.0, 100).unwrap();
+        run_measured(&context, &mut s).unwrap()
+    };
+    let a = run();
+    assert_eq!(a, run());
+    let mut plain = SaSearch::new(&context, 1.5, Plain).unwrap();
+    assert_ne!(a, run_measured(&context, &mut plain).unwrap());
+}
+
+#[test]
+fn geocool_stages_fall_geometrically_to_the_job_temperature() {
+    let lams = geometric_lams(10.0, 5);
+    // Effective temperature T / (1 - lam_k): 10, 10^0.75, ..., 1 times T.
+    for (k, lam) in lams.iter().enumerate() {
+        let expected = 10f64.powf(1.0 - k as f64 / 4.0);
+        assert!((1.0 / (1.0 - lam) - expected).abs() < 1e-12, "stage {k}");
+    }
+    assert_eq!(*lams.last().unwrap(), 0.0);
+    let graph = generated(GraphKind::Random, 30, 3.0, 1);
+    let context = context(&graph, Neighborhood::Flip, 0, 1000);
+    let mut search = UniformSearch::geometric(&context, 1.0, 10.0, 5).unwrap();
+    assert_eq!(search.lam(), lams[0]);
+    search.advance(199);
+    assert_eq!(search.lam(), lams[0]);
+    search.advance(200);
+    assert_eq!(search.lam(), lams[1]);
+    search.advance(1000);
+    assert_eq!(search.lam(), 0.0);
+}
+
+#[test]
+fn geocool_is_validated_and_parsed() {
+    for (ratio, stages) in [(0.5, 100), (f64::NAN, 100), (10.0, 1)] {
+        assert!(
+            Smoother::Geocool { ratio, stages }.validate().is_err(),
+            "{ratio} {stages}"
+        );
+    }
+    let spec = PilotSpec::parse(
+        r#"
+alpha = 0.05
+max_steps = 100
+run_seeds = [0]
+neighborhoods = ["flip"]
+thetas = [0.0]
+
+[[graphs]]
+kind = "random"
+node_count = 30
+expected_degree = 3.0
+seed = 1
+
+[[smoothers]]
+kind = "geocool"
+ratio = 10.0
+stages = 100
+"#,
+    )
+    .unwrap();
+    assert_eq!(
+        spec.smoothers,
+        [Smoother::Geocool {
+            ratio: 10.0,
+            stages: 100
+        }]
+    );
 }

@@ -241,6 +241,10 @@ pub fn run(context: &JobContext<'_>, temperature: f64, smoother: &Smoother) -> R
             context,
             &mut UniformSearch::new(context, temperature, Terms::Temperature, lam0)?,
         ),
+        Smoother::Geocool { ratio, stages } => run_measured(
+            context,
+            &mut UniformSearch::geometric(context, temperature, ratio, stages)?,
+        ),
         Smoother::Tcycle { len, decay } => run_measured(
             context,
             &mut TcycleSearch::new(context, temperature, len, decay)?,
@@ -260,6 +264,7 @@ pub fn check(graph: &Graph, alpha: f64, smoother: &Smoother) -> Result<()> {
         | Smoother::Stun { .. }
         | Smoother::Uniform { .. }
         | Smoother::Cool { .. }
+        | Smoother::Geocool { .. }
         | Smoother::Tcycle { .. } => Ok(()),
     }
 }

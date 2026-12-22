@@ -87,6 +87,9 @@ pub enum Smoother {
     Uniform { lam0: f64 },
     /// `(1 - lam) * f` with the same `lam`: cooling from `T / (1 - lam0)`.
     Cool { lam0: f64 },
+    /// Geometric stepwise cooling: `stages` stages of equal length, stage `k`
+    /// at `T * ratio^(1 - k / (stages - 1))`, ending at the job's temperature.
+    Geocool { ratio: f64, stages: u64 },
     /// Thermal cycling (Flip only): from the best quenched minimum, `len`
     /// Metropolis steps at the job's temperature (falling linearly to 0 when
     /// `decay`), then a zero-temperature quench; keep the new minimum unless
@@ -124,6 +127,13 @@ impl Smoother {
             Smoother::Cool { lam0 } => {
                 ensure!((0.0..=1.0).contains(&lam0), "cool lam0 must lie in [0, 1]")
             }
+            Smoother::Geocool { ratio, stages } => {
+                ensure!(
+                    ratio.is_finite() && ratio >= 1.0,
+                    "geocool ratio must be finite and at least 1"
+                );
+                ensure!(stages >= 2, "geocool stages must be at least 2")
+            }
             Smoother::Tcycle { len, .. } => ensure!(len > 0, "tcycle len must be positive"),
         }
         Ok(())
@@ -139,6 +149,9 @@ impl Smoother {
             Smoother::Stun { g } => format!("stun:g={:016x}", g.to_bits()),
             Smoother::Uniform { lam0 } => format!("uniform:lam0={:016x}", lam0.to_bits()),
             Smoother::Cool { lam0 } => format!("cool:lam0={:016x}", lam0.to_bits()),
+            Smoother::Geocool { ratio, stages } => {
+                format!("geocool:ratio={:016x}:stages={stages}", ratio.to_bits())
+            }
             Smoother::Tcycle { len, decay } => format!("tcycle:len={len}:decay={decay}"),
         }
     }
@@ -150,6 +163,10 @@ impl Smoother {
             Smoother::Refpull { gamma } => Smoother::Refpull { gamma: gamma + 0.0 },
             Smoother::Uniform { lam0 } => Smoother::Uniform { lam0: lam0 + 0.0 },
             Smoother::Cool { lam0 } => Smoother::Cool { lam0: lam0 + 0.0 },
+            Smoother::Geocool { ratio, stages } => Smoother::Geocool {
+                ratio: ratio + 0.0,
+                stages,
+            },
             other => other,
         }
     }
