@@ -6,7 +6,7 @@ B="$1"; P="$2"
 W=/opt/gpp; mkdir -p $W; cd $W
 exec > >(tee -a $W/run.log) 2>&1
 shutdown -h +300   # 保険: 起動から5時間で必ず止める
-push() { aws s3 sync out s3://$B/$P/out --only-show-errors || true; aws s3 cp $W/run.log s3://$B/$P/run.log --only-show-errors || true; }
+push() { aws s3 sync out s3://$B/$P/out --exclude "bin/*" --only-show-errors || true; aws s3 cp $W/run.log s3://$B/$P/run.log --only-show-errors || true; }
 finish() { push; shutdown -h now; }
 trap finish EXIT
 export HOME=/root CARGO_HOME=/root/.cargo RUSTUP_HOME=/root/.rustup
@@ -20,7 +20,7 @@ export PATH=/root/.cargo/bin:$PATH
 aws s3 cp s3://$B/$P/src.tar.gz src.tar.gz || fail src
 rm -rf src && mkdir src && tar xzf src.tar.gz -C src
 (cd src && cargo build --release --locked --bin gpp-pilot) || fail build
-mkdir -p out/bin out/specs && cp src/target/release/gpp-pilot out/bin/
+mkdir -p out/bin out/specs && install -m 755 src/target/release/gpp-pilot out/bin/gpp-pilot
 ( while true; do sleep 300; push; done ) &
 T=src/experiments_sa_eo/tcycle_v1
 TH=$(nproc)
