@@ -18,13 +18,14 @@ def curve(v):
     return w[w.index > 0]
 
 
-for name, lo in [("process_linear", 0), ("process_linear_zoom", 10**6)]:
+for suffix, skip in [("", set()), ("_nocool", {"cool"})]:
+  for name, lo in [("process_linear", 0), ("process_linear_zoom", 10**6)]:
     fig, ax = gs.grid(2, 3, panel=(3.3, 2.7))
     for a, (n, d) in zip(ax.flat, CONDS):
         u = t[(t.n == n) & (t.d == d)]; ys = []
         for m, lab, col in M:
             v = u[u.method == m]
-            if v.empty: continue
+            if v.empty or m in skip: continue
             w = curve(v); w = w[w.index >= lo]; ys.append(w)
             a.plot(w.index, w, color=col, lw=2.0 if m == "none" else 1.4, label=lab)
         gs.log_steps(a)
@@ -33,4 +34,4 @@ for name, lo in [("process_linear", 0), ("process_linear_zoom", 10**6)]:
         gs.label_nd(a, n, d)
     gs.grid_labels(ax, gs.XL_STEP, gs.YL["best"])
     h, l = ax[0, 0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(.5, 1.0))
-    fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
+    fig.savefig(OUT / f"{name}{suffix}.png", dpi=200, bbox_inches="tight")
